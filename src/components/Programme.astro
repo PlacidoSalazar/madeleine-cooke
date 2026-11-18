@@ -1,0 +1,67 @@
+---
+import TextSection from './TextSection.astro';
+import Button from './Button.astro';
+
+const items = [
+  {
+    title: 'Programme Item 1',
+    body: [
+      'For the presentation or panel already in the diary.',
+      'Preparation against a deadline you did not choose: the argument, the delivery, the presence.',
+      'Every session answers to one room.',
+    ],
+  },
+  {
+    title: 'Programme Item 2',
+    body: [
+      'For the presentation or panel already in the diary.',
+      'Preparation against a deadline you did not choose: the argument, the delivery, the presence.',
+      'Every session answers to one room.',
+    ],
+  },
+];
+---
+
+<TextSection title="Programme" span={6} id="programme">
+  <div class="items">
+    {
+      items.map((item) => (
+        <article class="item">
+          <h3 class="t-h3">{item.title}</h3>
+          <div class="body">
+            {item.body.map((line) => <p>{line}</p>)}
+          </div>
+          <div class="cta">
+            <Button href="#contact">Book a consultation</Button>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</TextSection>
+
+<style>
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .item h3 {
+    color: var(--text-primary);
+  }
+  .body {
+    max-width: 529px;
+  }
+  /* Programme copy uses the 28px body leading, 8px between paragraphs */
+  .body :global(p) {
+    line-height: var(--body-leading);
+  }
+  .body :global(p + p) {
+    margin-top: 8px;
+  }
+</style>

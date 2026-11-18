@@ -1,0 +1,151 @@
+/*
+  Madeleine Cooke — design tokens (from Figma variables)
+  Canvas: 1440 wide · margin 80 · gutter 48 · 12 columns
+  Column width at 1440 = (1440 - 2*80 - 11*48) / 12 = 62.67px
+*/
+
+/* Fallbacks until the licensed fonts are added.
+   TWK Ghost -> Newsreader · Lausanne 400 -> Inter
+   To use the real ones: drop the .woff2 files in /public/fonts and add @font-face. */
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/inter/400.css';
+
+:root {
+  /* Color */
+  --surface-primary: #ffffff;
+  --surface-inverted: #010101;
+  --text-primary: #010101;
+  --text-secondary: #666666;
+  --text-inverted: #ffffff;
+  --accent-primary: #000000;
+  --gray-300: #b4b4b4;
+  --black: #010101;
+
+  /* Type families */
+  --font-primary: 'TWK Ghost', 'Newsreader', Georgia, serif;
+  --font-secondary: 'Lausanne', 'Inter', system-ui, sans-serif;
+
+  /* Type scale: size / leading / kerning */
+  --display-size: 48px;
+  --display-leading: 56px;
+  --display-kerning: -1px;
+  --h2-size: 32px;
+  --h2-leading: 36px;
+  --h3-size: 26px;
+  --h3-leading: 36px;
+  --body-size: 18px;
+  --body-leading: 28px;
+  --body-small-size: 16px;
+  --body-small-leading: 28px;
+  --body-xsmall-size: 14px;
+  --body-xsmall-leading: 16px;
+  --cta-size: 15px;
+  --cta-leading: 28px;
+
+  /* Layout */
+  --canvas-width: 1440px;
+  --canvas-margin: 80px;
+  --canvas-gutter: 48px;
+  --canvas-horizon: 300px;
+  --space-32: 32px;
+  --space-180: 180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font-family: var(--font-secondary);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+}
+
+h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Grid: 12 cols, margin 80, gutter 48 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--canvas-gutter);
+  padding-inline: var(--canvas-margin);
+  width: 100%;
+}
+
+/* Section/page wrapper, capped to the Figma canvas */
+.canvas {
+  width: 100%;
+  max-width: var(--canvas-width);
+  margin-inline: auto;
+}
+
+/* ---------- Type styles ---------- */
+.t-display {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-kerning);
+}
+.t-h2 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--h2-size);
+  line-height: var(--h2-leading);
+}
+.t-h3 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--h3-size);
+  line-height: var(--h3-leading);
+}
+.t-body {
+  font-family: var(--font-secondary);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --canvas-margin: 40px;
+    --canvas-gutter: 24px;
+    --canvas-horizon: 220px;
+    --space-180: 120px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --canvas-margin: 20px;
+    --canvas-gutter: 16px;
+    --canvas-horizon: 160px;
+    --space-180: 88px;
+    --display-size: 34px;
+    --display-leading: 40px;
+    --h2-size: 26px;
+    --h3-size: 22px;
+    --h3-leading: 30px;
+  }
+}

@@ -1,0 +1,50 @@
+---
+// Two-column section: title on col 1, content starting on col 5.
+interface Props {
+  title: string;
+  span?: number; // how many columns the content spans, starting at col 5
+  maxWidth?: number; // optional fixed text width in px (Figma uses 578 for Approach)
+  id?: string;
+}
+const { title, span = 5, maxWidth, id } = Astro.props;
+const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
+---
+
+<section class="grid canvas section" id={id} style={style}>
+  <h2 class="t-h2 title">{title}</h2>
+  <div class="content"><slot /></div>
+</section>
+
+<style>
+  .section {
+    row-gap: 104px;
+  }
+  .title {
+    grid-column: 1;
+    white-space: nowrap;
+    color: var(--text-primary);
+  }
+  .content {
+    grid-column: 5 / span var(--span);
+    max-width: var(--max, none);
+    color: var(--text-secondary);
+    font-family: var(--font-secondary);
+    font-size: var(--body-size);
+  }
+  .content :global(p) {
+    line-height: 1.55;
+  }
+  .content :global(p + p) {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .section {
+      row-gap: 24px;
+    }
+    .title,
+    .content {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

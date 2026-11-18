@@ -1,0 +1,89 @@
+---
+import Button from './Button.astro';
+---
+
+<footer class="footer" id="contact">
+  <div class="canvas inner">
+    <div class="grid top">
+      <!-- Contact block sits on column 5 (x = 522.67 at 1440) -->
+      <div class="col">
+        <p class="name">Madeleine Cooke</p>
+        <div class="group">
+          <Button variant="link" href="tel:+34666333222">+34 666 333 222</Button>
+          <Button variant="link" href="mailto:hello@madeleine-cooke.com">hello@madeleine-cooke.com</Button>
+        </div>
+        <div class="group">
+          <Button variant="link" href="#" external>LinkedIn</Button>
+          <Button variant="link" href="#" external>Instagram</Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p>© 2025. All Rights Reserved.</p>
+      <div class="links">
+        <a href="#">Cookie policy</a>
+        <a href="#">Private policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: var(--text-inverted);
+    padding: 80px var(--canvas-margin) var(--canvas-margin);
+  }
+  /* The outer padding already holds the margin, so reset the grid's own */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+  .top {
+    padding-inline: 0;
+    row-gap: 396px;
+  }
+  .col {
+    grid-column: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 300px;
+  }
+  .name {
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gray-300);
+    font-size: var(--body-xsmall-size);
+    line-height: var(--body-xsmall-leading);
+    white-space: nowrap;
+  }
+  .links {
+    display: flex;
+    gap: 28px;
+  }
+  .links a:hover {
+    color: var(--text-inverted);
+  }
+
+  @media (max-width: 720px) {
+    .col {
+      grid-column: 1 / -1;
+    }
+    .legal {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+</style>

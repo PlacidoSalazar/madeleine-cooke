@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TextSection from '../components/TextSection.astro';
+import Clients from '../components/Clients.astro';
+import Programme from '../components/Programme.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+
+    <div class="sections">
+      <TextSection title="Profile">
+        <p>
+          For twenty-five years I have worked with executives, lawyers and directors in Barcelona, at the point where what
+          they know has to become what the room hears.
+        </p>
+        <p>
+          They arrive expert in their own field. What is missing is never the knowledge — it is the certainty that it will
+          land, in the room, in the language that room speaks.
+        </p>
+      </TextSection>
+
+      <Clients />
+
+      <TextSection title="Approach" span={6} maxWidth={578}>
+        <p>Preparation is not practice.<br />Practice repeats. Preparation builds.</p>
+        <p>
+          I listen for what a person is trying to say. Everything else follows<br />from that — the argument, the
+          delivery, the presence.
+        </p>
+        <p>Nothing here is taken off a shelf.</p>
+        <p>By the time the door opens, the work is done.</p>
+      </TextSection>
+
+      <Programme />
+
+      <Testimonials />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* Figma: sections stacked with a 180px gap (the hero and the footer sit flush) */
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-180);
+    padding-block: var(--space-180);
+  }
+</style>

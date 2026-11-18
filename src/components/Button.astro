@@ -1,0 +1,78 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'outline' | 'solid' | 'link' | 'nav';
+  active?: boolean;
+  external?: boolean;
+}
+
+const { href = '#', variant = 'outline', active = false, external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, { 'is-active': active }]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <span><slot /></span>
+  {external && <img src="/icons/arrow-external.svg" alt="" width="24" height="24" />}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-secondary);
+    font-size: var(--cta-size);
+    line-height: var(--cta-leading);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* 40px tall box button: 16px side padding, 4px top (optical baseline) */
+  .btn--outline,
+  .btn--solid {
+    height: 40px;
+    padding: 4px 16px 0;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn--outline:hover {
+    background: var(--text-primary);
+    color: var(--text-inverted);
+  }
+
+  .btn--solid {
+    background: #fff;
+    border-color: #1f1f1f;
+    color: var(--black);
+  }
+  .btn--solid:hover {
+    background: var(--gray-300);
+  }
+
+  /* Header nav link: 28px tall, underline when active */
+  .btn--nav {
+    height: 28px;
+    color: var(--text-inverted);
+    border-bottom: 1px solid transparent;
+  }
+  .btn--nav.is-active,
+  .btn--nav:hover {
+    border-bottom-color: var(--text-inverted);
+  }
+
+  /* Footer link */
+  .btn--link {
+    height: 28px;
+    color: var(--text-inverted);
+    font-size: var(--body-small-size);
+    line-height: var(--body-small-leading);
+  }
+  .btn--link:hover {
+    opacity: 0.7;
+  }
+</style>

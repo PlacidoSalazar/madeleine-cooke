@@ -1,0 +1,182 @@
+---
+const items = [
+  {
+    quote: 'The progress I’ve made with Madeleine has been incredible.',
+    body: 'She has a unique ability to consistently build confidence in your professional skills. I feel more prepared than ever to work in English.',
+    author: 'Xavi Asensio, CEO',
+  },
+  {
+    quote: 'The perfect mix of theory and practice.',
+    body: 'With a diverse range of resources and always dynamic! I was looking for a way to feel more comfortable in my daily use of English at work, and I cannot be more satisfied.',
+    author: 'Nuria Iglesias',
+  },
+  {
+    quote: 'I would recommend her to anyone who wants to consolidate their English fast.',
+    body: 'Madeleine’s efficient and dynamic methodology can adapt easily to each professional.',
+    author: 'Eduard Nart',
+  },
+  {
+    quote: 'Madeleine has the vision to define a learning ecosystem adapted to your specific needs.',
+    body: 'What makes Madeleine different? Getting straight to the point: her practical, focused and carefully adapted case-by-case approach. Mixing her skills with her lovely British character, she is capable of getting the best out of you in every session.',
+    author: 'Miguel Hernández',
+  },
+  {
+    quote: 'I am so proud of my progress. Without Madeleine it would have been impossible.',
+    body: 'I recently did my first client meeting in English. It is very important that she can focus the sessions on all the vocabulary and skills particular to my profession.',
+    author: 'Isabel Amo',
+  },
+  {
+    quote: 'She really helped me to get confident in my daily speech.',
+    body: '“I did an online intensive course with Madeleine before starting a new job in a UK company, she is very dynamic, she set up a study plan and prepared the whole course in detail with the aim of gaining fluency in my daily communications.',
+    author: 'Macarena Sanmartin',
+  },
+];
+---
+
+<section class="testimonials" id="testimonials">
+  <div class="canvas head">
+    <h2 class="t-h2">Testimonials</h2>
+  </div>
+
+  <div class="slider" data-slider tabindex="0" aria-label="Testimonials">
+    <ul class="items">
+      {
+        items.map((item) => (
+          <li class="item">
+            <p class="t-h3 quote">{item.quote}</p>
+            <div class="meta">
+              <p class="body">{item.body}</p>
+              <div class="author">
+                <img src="/logos/zurich.svg" alt="" width="99" height="26" />
+                <p>{item.author}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="pagination" aria-hidden="true">
+    {items.map((_, i) => <span class:list={['dot', { 'is-active': i === 0 }]} />)}
+  </div>
+</section>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-slider]');
+  const dots = document.querySelectorAll<HTMLElement>('.pagination .dot');
+
+  if (slider && dots.length) {
+    const items = Array.from(slider.querySelectorAll<HTMLElement>('.item'));
+    const update = () => {
+      const left = slider.scrollLeft;
+      // Active = item whose left edge is closest to the current scroll position
+      let active = 0;
+      let best = Infinity;
+      items.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft - parseFloat(getComputedStyle(slider).paddingLeft) - left);
+        if (d < best) {
+          best = d;
+          active = i;
+        }
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+    };
+    slider.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .testimonials {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .head {
+    padding-inline: var(--canvas-margin);
+  }
+  .head h2 {
+    color: var(--text-primary);
+  }
+
+  /* Horizontal slider: 464px cards, 48px gutter, 80px margin, snaps to each card */
+  .slider {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--canvas-margin);
+    scroll-padding-inline: var(--canvas-margin);
+    outline: none;
+  }
+  .slider::-webkit-scrollbar {
+    display: none;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--canvas-gutter);
+    width: max-content;
+  }
+  .item {
+    flex: 0 0 464px;
+    width: 464px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    padding-right: 32px;
+    scroll-snap-align: start;
+  }
+  .item:first-child {
+    padding-right: 0;
+  }
+  .quote {
+    color: var(--text-primary);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .body {
+    color: var(--text-secondary);
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+  }
+  .author {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+  .author img {
+    width: 99px;
+    height: 26px;
+  }
+
+  /* 6 × 32px hairlines, 1px tall */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: -48px; /* 16px under the slider (gap 64 → 16) */
+  }
+  .dot {
+    width: 32px;
+    height: 1px;
+    background: var(--gray-300);
+    transition: background-color 0.2s ease;
+  }
+  .dot.is-active {
+    background: var(--accent-primary);
+  }
+
+  @media (max-width: 720px) {
+    .item {
+      flex-basis: 80vw;
+      width: 80vw;
+    }
+  }
+</style>
