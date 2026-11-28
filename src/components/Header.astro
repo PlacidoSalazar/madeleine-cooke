@@ -7,9 +7,7 @@ import Button from './Button.astro';
     <a href="/" class="logo" aria-label="Madeleine Cooke">
       <img src="/icons/logo-header.svg" alt="Madeleine Cooke" width="149.183" height="15" />
     </a>
-    <nav class="nav" aria-label="Main">
-      <Button variant="nav" href="#overview" active>Overview</Button>
-      <Button variant="nav" href="#journal">Journal</Button>
+    <nav class="nav" aria-label="Primary">
       <Button variant="solid" href="#programme">Book a consultation</Button>
     </nav>
   </div>
@@ -47,9 +45,6 @@ import Button from './Button.astro';
     }
     .nav {
       gap: 16px;
-    }
-    .nav :global(.btn--nav) {
-      display: none;
     }
   }
 </style>
