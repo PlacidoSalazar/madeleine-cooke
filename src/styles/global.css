@@ -4,18 +4,11 @@
   Column width at 1440 = (1440 - 2*80 - 11*40) / 12 = 70px · a 4-column card = 400px
 */
 
-/* Self-hosted fonts (public/fonts): TWK Ghost 400/500 for headings, TWK Lausanne Pan 350/400 for text and UI. */
+/* Self-hosted fonts (public/fonts): TWK Ghost 400 for headings, TWK Lausanne Pan 350/400 for text and UI. */
 @font-face {
   font-family: 'TWK Ghost';
   src: url('/fonts/TWKGhost-400.woff2') format('woff2');
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'TWK Ghost';
-  src: url('/fonts/TWKGhost-500.woff2') format('woff2');
-  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
