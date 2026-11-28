@@ -105,8 +105,10 @@ const items = [
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding-inline: var(--canvas-margin);
-    scroll-padding-inline: var(--canvas-margin);
+    /* Align the first card with the capped canvas on viewports wider than it */
+    --slider-inset: max(var(--canvas-margin), calc((100% - var(--canvas-width)) / 2 + var(--canvas-margin)));
+    padding-inline: var(--slider-inset);
+    scroll-padding-inline: var(--slider-inset);
     outline: none;
   }
   .slider::-webkit-scrollbar {

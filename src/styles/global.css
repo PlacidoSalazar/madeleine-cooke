@@ -1,7 +1,7 @@
 /*
   Madeleine Cooke — design tokens (from Figma variables)
-  Canvas: 1440 wide · margin 80 · gutter 48 · 12 columns
-  Column width at 1440 = (1440 - 2*80 - 11*48) / 12 = 62.67px
+  Canvas: designed at 1440, content capped at 1600 on desktop · margin 80 · gutter 48 · 12 columns
+  Column width at 1440 = 62.67px · at 1600 = (1600 - 2*80 - 11*48) / 12 = 76px
 */
 
 /* Fallbacks until the licensed fonts are added.
@@ -43,7 +43,7 @@
   --cta-leading: 28px;
 
   /* Layout */
-  --canvas-width: 1440px;
+  --canvas-width: 1600px;
   --canvas-margin: 80px;
   --canvas-gutter: 48px;
   --canvas-horizon: 300px;
