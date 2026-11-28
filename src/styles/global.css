@@ -27,8 +27,8 @@
   --font-secondary: 'Lausanne', 'Inter', system-ui, sans-serif;
 
   /* Type scale: size / leading / kerning */
-  --display-size: 48px;
-  --display-leading: 56px;
+  --display-size: 44px;
+  --display-leading: 52px;
   --display-kerning: -1px;
   --h2-size: 32px;
   --h2-leading: 36px;
@@ -144,10 +144,16 @@ a {
     --canvas-gutter: 16px;
     --canvas-horizon: 160px;
     --space-160: 88px;
-    --display-size: 34px;
+    /* Type: Figma "Mobile" mode of Typography Semantics */
+    --display-size: 32px;
     --display-leading: 40px;
-    --h2-size: 26px;
-    --h3-size: 22px;
-    --h3-leading: 30px;
+    --h2-size: 23px;
+    --h2-leading: 28px;
+    --h3-size: 20px;
+    --h3-leading: 28px;
+    --body-size: 15px;
+    --body-leading: 24px;
+    --body-small-size: 14px;
+    --body-small-leading: 24px;
   }
 }
