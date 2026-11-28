@@ -41,17 +41,20 @@ const logos = [
     padding-inline: var(--canvas-margin);
     color: var(--text-primary);
   }
-  /* 5 columns, gutter + margin from tokens (cells are 2:1) */
+  /* Fixed-size cells (217.6 × 108.8, as designed): logos never scale on resize.
+     Only the spacing between columns flexes, so the edges stay on the margins. */
   .logos {
+    --cell-w: 217.6px;
     list-style: none;
     margin: 0;
     padding: 0 var(--canvas-margin);
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: var(--canvas-gutter);
+    grid-template-columns: repeat(5, var(--cell-w));
+    justify-content: space-between;
   }
   .cell {
     position: relative;
+    width: var(--cell-w);
     aspect-ratio: 2 / 1;
   }
   .logo {
@@ -66,9 +69,21 @@ const logos = [
     max-width: none;
   }
 
-  @media (max-width: 720px) {
+  /* Columns drop as the viewport narrows; cells keep their size */
+  @media (max-width: 1330px) {
     .logos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, var(--cell-w));
+    }
+  }
+  @media (max-width: 1010px) {
+    .logos {
+      grid-template-columns: repeat(2, var(--cell-w));
+    }
+  }
+  /* Only on very narrow phones do the cells give way */
+  @media (max-width: 520px) {
+    .logos {
+      --cell-w: calc((100vw - 2 * var(--canvas-margin)) / 2);
     }
   }
 </style>
