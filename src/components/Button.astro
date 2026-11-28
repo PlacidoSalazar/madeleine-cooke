@@ -4,9 +4,10 @@ interface Props {
   variant?: 'outline' | 'solid' | 'link' | 'nav';
   active?: boolean;
   external?: boolean;
+  arrow?: boolean;
 }
 
-const { href = '#', variant = 'outline', active = false, external = false } = Astro.props;
+const { href = '#', variant = 'outline', active = false, external = false, arrow = external } = Astro.props;
 ---
 
 <a
@@ -16,7 +17,7 @@ const { href = '#', variant = 'outline', active = false, external = false } = As
   rel={external ? 'noopener noreferrer' : undefined}
 >
   <span><slot /></span>
-  {external && <img src="/icons/arrow-external.svg" alt="" width="24" height="24" />}
+  {arrow && <img src="/icons/arrow-external.svg" alt="" width="24" height="24" />}
 </a>
 
 <style>
