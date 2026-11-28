@@ -4,30 +4,28 @@ import profile from '../assets/profile.png';
 ---
 
 <section class="hero" id="overview">
-  <div class="canvas stack">
-    <!-- Title sits on columns 5 → 11 (x = 522.67 at 1440) -->
+  <div class="canvas">
+    <!-- Title sits on columns 5 → 11 -->
     <div class="grid title-row">
       <h1 class="t-display">
         Bespoke English coaching<br />
         for defining moments.
       </h1>
     </div>
-
-    <div class="wrapper">
-      <!-- Frame is 1280 × 1388 (aspect 1440/1562); photo is cropped inside it exactly as in Figma -->
-      <figure class="profile">
-        <Image
-          src={profile}
-          alt="Madeleine Cooke"
-          widths={[1280, 1920, 2731]}
-          sizes="(min-width: 1600px) 1570px, 109vw"
-          format="webp"
-          quality={82}
-          loading="eager"
-        />
-      </figure>
-    </div>
   </div>
+
+  <!-- Full-bleed: edge to edge, no side margins and no padding below -->
+  <figure class="profile">
+    <Image
+      src={profile}
+      alt="Madeleine Cooke"
+      widths={[1280, 1920, 2731]}
+      sizes="100vw"
+      format="webp"
+      quality={82}
+      loading="eager"
+    />
+  </figure>
 </section>
 
 <style>
@@ -35,18 +33,12 @@ import profile from '../assets/profile.png';
     background: var(--surface-inverted);
     color: var(--text-inverted);
     padding-top: var(--canvas-horizon);
-    padding-bottom: 80px;
-  }
-  .stack {
     display: flex;
     flex-direction: column;
     gap: 80px;
   }
   .title-row h1 {
     grid-column: 5 / span 7;
-  }
-  .wrapper {
-    padding-inline: var(--canvas-margin);
   }
   .profile {
     position: relative;
@@ -67,7 +59,7 @@ import profile from '../assets/profile.png';
     .title-row h1 {
       grid-column: 1 / -1;
     }
-    .stack {
+    .hero {
       gap: 48px;
     }
   }
