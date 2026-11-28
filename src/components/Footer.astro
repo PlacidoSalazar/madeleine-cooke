@@ -19,13 +19,6 @@ import Button from './Button.astro';
       </div>
     </div>
 
-    <div class="legal">
-      <p>© 2025. All Rights Reserved.</p>
-      <div class="links">
-        <a href="#">Cookie policy</a>
-        <a href="#">Private policy</a>
-      </div>
-    </div>
   </div>
 </footer>
 
@@ -61,29 +54,9 @@ import Button from './Button.astro';
     flex-direction: column;
     align-items: flex-start;
   }
-  .legal {
-    display: flex;
-    justify-content: space-between;
-    color: var(--gray-300);
-    font-size: var(--body-xsmall-size);
-    line-height: var(--body-xsmall-leading);
-    white-space: nowrap;
-  }
-  .links {
-    display: flex;
-    gap: 28px;
-  }
-  .links a:hover {
-    color: var(--text-inverted);
-  }
-
   @media (max-width: 720px) {
     .col {
       grid-column: 1 / -1;
-    }
-    .legal {
-      flex-direction: column;
-      gap: 12px;
     }
   }
 </style>
