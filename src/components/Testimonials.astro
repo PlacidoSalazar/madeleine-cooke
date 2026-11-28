@@ -38,6 +38,7 @@ const items = [
     <h2 class="t-h2">Testimonials</h2>
   </div>
 
+  <div class="slider-wrap">
   <div class="slider" data-slider tabindex="0" aria-label="Testimonials">
     <ul class="items">
       {
@@ -55,6 +56,7 @@ const items = [
         ))
       }
     </ul>
+  </div>
   </div>
 
   <div class="pagination" aria-hidden="true">
@@ -100,7 +102,7 @@ const items = [
     color: var(--text-primary);
   }
 
-  /* Horizontal slider: 464px cards, gutter from tokens, 80px margin, snaps to each card */
+  /* Horizontal slider: grid-fit cards, gutter from tokens, 80px margin, snaps to each card */
   .slider {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -114,6 +116,14 @@ const items = [
   .slider::-webkit-scrollbar {
     display: none;
   }
+  /* Cards snap to the 12-col grid: each one spans --span columns, gap = gutter.
+     cqw is measured on .slider-wrap (full width, no padding) */
+  .slider-wrap {
+    container-type: inline-size;
+    --span: 4;
+    --col: calc((min(100cqw, var(--canvas-width)) - 2 * var(--canvas-margin) - 11 * var(--canvas-gutter)) / 12);
+    --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1));
+  }
   .items {
     list-style: none;
     margin: 0;
@@ -124,16 +134,12 @@ const items = [
     width: max-content;
   }
   .item {
-    flex: 0 0 464px;
-    width: 464px;
+    flex: 0 0 var(--card);
+    width: var(--card);
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
-    padding-right: 32px;
     scroll-snap-align: start;
-  }
-  .item:first-child {
-    padding-right: 0;
   }
   .quote {
     color: var(--text-primary);
@@ -176,6 +182,12 @@ const items = [
     background: var(--accent-primary);
   }
 
+  /* Tablet: 6 columns per card (2 visible) so cards stay readable */
+  @media (max-width: 1100px) {
+    .slider-wrap {
+      --span: 6;
+    }
+  }
   @media (max-width: 720px) {
     .item {
       flex-basis: 80vw;
