@@ -4,11 +4,35 @@
   Column width at 1440 = (1440 - 2*80 - 11*40) / 12 = 70px · a 4-column card = 400px
 */
 
-/* Fallbacks until the licensed fonts are added.
-   TWK Ghost -> Newsreader · Lausanne 400 -> Inter
-   To use the real ones: drop the .woff2 files in /public/fonts and add @font-face. */
-@import '@fontsource/newsreader/400.css';
-@import '@fontsource/inter/400.css';
+/* Self-hosted fonts (public/fonts): TWK Ghost 400/500 for headings, TWK Lausanne Pan 350/400 for text and UI. */
+@font-face {
+  font-family: 'TWK Ghost';
+  src: url('/fonts/TWKGhost-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TWK Ghost';
+  src: url('/fonts/TWKGhost-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TWK Lausanne Pan';
+  src: url('/fonts/TWKLausannePan-350.woff2') format('woff2');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TWK Lausanne Pan';
+  src: url('/fonts/TWKLausannePan-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Color */
@@ -23,8 +47,8 @@
   --black: #010101;
 
   /* Type families */
-  --font-primary: 'TWK Ghost', 'Newsreader', Georgia, serif;
-  --font-secondary: 'Lausanne', 'Inter', system-ui, sans-serif;
+  --font-primary: 'TWK Ghost', Georgia, serif;
+  --font-secondary: 'TWK Lausanne Pan', system-ui, sans-serif;
 
   /* Type scale: size / leading / kerning */
   --display-size: 44px;
@@ -34,6 +58,7 @@
   --h2-leading: 36px;
   --h3-size: 26px;
   --h3-leading: 36px;
+  --body-weight: 350;
   --body-size: 18px;
   --body-leading: 26px;
   --body-small-size: 16px;
@@ -125,6 +150,7 @@ a {
 }
 .t-body {
   font-family: var(--font-secondary);
+  font-weight: var(--body-weight);
   font-size: var(--body-size);
   line-height: var(--body-leading);
 }
