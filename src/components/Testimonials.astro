@@ -100,7 +100,7 @@ const items = [
     color: var(--text-primary);
   }
 
-  /* Horizontal slider: 464px cards, 48px gutter, 80px margin, snaps to each card */
+  /* Horizontal slider: 464px cards, gutter from tokens, 80px margin, snaps to each card */
   .slider {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -159,16 +159,17 @@ const items = [
     height: 26px;
   }
 
-  /* 6 × 32px hairlines, 1px tall */
+  /* 6 × 32px hairlines, 1px tall, 2px apart */
   .pagination {
     display: flex;
     justify-content: center;
+    gap: var(--space-2);
     margin-top: -48px; /* 16px under the slider (gap 64 → 16) */
   }
   .dot {
     width: 32px;
     height: 1px;
-    background: var(--gray-300);
+    background: var(--gray-200);
     transition: background-color 0.2s ease;
   }
   .dot.is-active {

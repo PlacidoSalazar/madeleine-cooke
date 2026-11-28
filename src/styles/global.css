@@ -1,7 +1,7 @@
 /*
   Madeleine Cooke — design tokens (from Figma variables)
-  Canvas: designed at 1440, content capped at 1600 on desktop · margin 80 · gutter 48 · 12 columns
-  Column width at 1440 = 62.67px · at 1600 = (1600 - 2*80 - 11*48) / 12 = 76px
+  Canvas: designed at 1440, content capped at 1600 on desktop · margin 80 · gutter 20 · 12 columns
+  Column width at 1440 = (1440 - 2*80 - 11*20) / 12 = 88.33px · at 1600 = 101.67px
 */
 
 /* Fallbacks until the licensed fonts are added.
@@ -18,6 +18,7 @@
   --text-secondary: #666666;
   --text-inverted: #ffffff;
   --accent-primary: #000000;
+  --gray-200: #d3d3d3;
   --gray-300: #b4b4b4;
   --black: #010101;
 
@@ -45,10 +46,11 @@
   /* Layout */
   --canvas-width: 1600px;
   --canvas-margin: 80px;
-  --canvas-gutter: 48px;
+  --canvas-gutter: 20px;
   --canvas-horizon: 300px;
+  --space-2: 2px;
   --space-32: 32px;
-  --space-180: 180px;
+  --space-160: 160px;
 }
 
 *,
@@ -85,7 +87,7 @@ a {
   text-decoration: none;
 }
 
-/* ---------- Grid: 12 cols, margin 80, gutter 48 ---------- */
+/* ---------- Grid: 12 cols, margin 80, gutter 20 ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -132,7 +134,7 @@ a {
     --canvas-margin: 40px;
     --canvas-gutter: 24px;
     --canvas-horizon: 220px;
-    --space-180: 120px;
+    --space-160: 120px;
   }
 }
 
@@ -141,7 +143,7 @@ a {
     --canvas-margin: 20px;
     --canvas-gutter: 16px;
     --canvas-horizon: 160px;
-    --space-180: 88px;
+    --space-160: 88px;
     --display-size: 34px;
     --display-leading: 40px;
     --h2-size: 26px;
