@@ -70,7 +70,7 @@
   --space-2: 2px;
 
   /* Spacing — Figma "Spacing" collection (Desktop mode; Mobile overrides below) */
-  --spacing-micro: 8px; /* logo ↔ author, paragraph gaps */
+  --spacing-micro: 4px; /* logo ↔ author name */
   --spacing-title-body: 24px; /* title → body */
   --spacing-body-action: 24px; /* body → button / author */
   --spacing-compact: 16px; /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
