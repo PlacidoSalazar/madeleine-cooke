@@ -25,10 +25,11 @@ import { whatsappHref } from '../data/contact';
   .footer {
     background: var(--black);
     color: var(--text-inverted);
-    padding: 80px var(--canvas-margin) var(--canvas-margin);
+    padding-block: 80px var(--canvas-margin);
   }
-  /* The outer padding already holds the margin, so reset the grid's own */
+  /* Same anchoring as the header: capped canvas, centred, margin as inner padding */
   .inner {
+    padding-inline: var(--canvas-margin);
     display: flex;
     flex-direction: column;
     gap: 80px;
