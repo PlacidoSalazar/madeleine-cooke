@@ -57,10 +57,11 @@ const items = [
       }
     </ul>
   </div>
-  </div>
 
+  <!-- Same total width as one card (4 columns), centred: columns 5–8 on desktop -->
   <div class="pagination" aria-hidden="true">
     {items.map((_, i) => <span class:list={['dot', { 'is-active': i === 0 }]} />)}
+  </div>
   </div>
 </section>
 
@@ -166,15 +167,15 @@ const items = [
     height: 26px;
   }
 
-  /* 6 × 32px hairlines, 1px tall, 2px apart */
+  /* 6 hairlines, 1px tall, 2px apart, sharing the width of one card (448 at 1600) */
   .pagination {
     display: flex;
-    justify-content: center;
     gap: var(--space-2);
-    margin-top: calc(16px - var(--spacing-section-title)); /* 16px under the slider */
+    width: var(--card);
+    margin: 16px auto 0; /* 16px under the slider */
   }
   .dot {
-    width: 32px;
+    flex: 1 1 0;
     height: 1px;
     background: var(--gray-200);
     transition: background-color 0.2s ease;
@@ -192,6 +193,9 @@ const items = [
   @media (max-width: 720px) {
     .item {
       flex-basis: 80vw;
+      width: 80vw;
+    }
+    .pagination {
       width: 80vw;
     }
   }
