@@ -4,19 +4,17 @@ import Button from './Button.astro';
 
 const items = [
   {
-    title: 'Programme Item 1',
+    title: 'Intensive coaching',
     body: [
-      'For the presentation or panel already in the diary.',
-      'Preparation against a deadline you did not choose: the argument, the delivery, the presence.',
-      'Every session answers to one room.',
+      'For your next presentation, interview, meeting, negotiation or speaking event.',
+      'Elevate your performance. Preparation starts now.',
     ],
   },
   {
-    title: 'Programme Item 2',
+    title: 'Accelerated Programme',
     body: [
-      'For the presentation or panel already in the diary.',
-      'Preparation against a deadline you did not choose: the argument, the delivery, the presence.',
-      'Every session answers to one room.',
+      'Go deep on your personal objectives with a programme of sessions over 1, 2 or 3 months.',
+      'Expect transformational results.',
     ],
   },
 ];
@@ -27,9 +25,11 @@ const items = [
     {
       items.map((item) => (
         <article class="item">
-          <h3 class="t-h3">{item.title}</h3>
-          <div class="body">
-            {item.body.map((line) => <p>{line}</p>)}
+          <div class="text">
+            <h3 class="t-h3">{item.title}</h3>
+            <div class="body">
+              {item.body.map((line) => <p>{line}</p>)}
+            </div>
           </div>
           <div class="cta">
             <Button href="#contact">Book a consultation</Button>
@@ -44,12 +44,17 @@ const items = [
   .items {
     display: flex;
     flex-direction: column;
-    gap: 60px;
+    gap: var(--spacing-item);
   }
   .item {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--spacing-body-action);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-title-body);
   }
   .item h3 {
     color: var(--text-primary);
@@ -62,6 +67,6 @@ const items = [
     line-height: var(--body-leading);
   }
   .body :global(p + p) {
-    margin-top: 8px;
+    margin-top: var(--spacing-micro);
   }
 </style>

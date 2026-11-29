@@ -93,7 +93,7 @@ const items = [
   .testimonials {
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: var(--spacing-section-title);
   }
   .head {
     padding-inline: var(--canvas-margin);
@@ -138,7 +138,7 @@ const items = [
     width: var(--card);
     display: flex;
     flex-direction: column;
-    gap: var(--space-32);
+    gap: var(--spacing-title-body);
     scroll-snap-align: start;
   }
   .quote {
@@ -147,7 +147,7 @@ const items = [
   .meta {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--spacing-body-action);
   }
   .body {
     color: var(--text-secondary);
@@ -158,7 +158,7 @@ const items = [
   .author {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--spacing-micro);
     color: var(--text-secondary);
   }
   .author img {
@@ -171,7 +171,7 @@ const items = [
     display: flex;
     justify-content: center;
     gap: var(--space-2);
-    margin-top: -48px; /* 16px under the slider (gap 64 → 16) */
+    margin-top: calc(16px - var(--spacing-section-title)); /* 16px under the slider */
   }
   .dot {
     width: 32px;

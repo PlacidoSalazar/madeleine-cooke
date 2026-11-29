@@ -67,8 +67,14 @@
   --canvas-gutter: 40px;
   --canvas-horizon: 300px;
   --space-2: 2px;
-  --space-32: 32px;
-  --space-160: 160px;
+
+  /* Spacing — Figma "Spacing" collection (Desktop mode; Mobile overrides below) */
+  --spacing-micro: 8px; /* logo ↔ author, paragraph gaps */
+  --spacing-title-body: 24px; /* title → body */
+  --spacing-body-action: 24px; /* body → button / author */
+  --spacing-item: 64px; /* between items (Programme) */
+  --spacing-section-title: 96px; /* section title → content */
+  --spacing-section: 128px; /* between sections */
 }
 
 *,
@@ -153,7 +159,6 @@ a {
     --canvas-margin: 40px;
     --canvas-gutter: 24px;
     --canvas-horizon: 220px;
-    --space-160: 120px;
   }
 }
 
@@ -162,7 +167,10 @@ a {
     --canvas-margin: 20px;
     --canvas-gutter: 16px;
     --canvas-horizon: 160px;
-    --space-160: 88px;
+    /* Spacing: Figma "Mobile" mode of Spacing */
+    --spacing-item: 48px;
+    --spacing-section-title: 64px;
+    --spacing-section: 96px;
     /* Type: Figma "Mobile" mode of Typography Semantics */
     --display-size: 32px;
     --display-leading: 40px;
