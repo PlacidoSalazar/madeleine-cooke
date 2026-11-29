@@ -4,30 +4,29 @@ import profile from '../assets/profile.png';
 ---
 
 <section class="hero" id="overview">
-  <div class="canvas stack">
-    <!-- Title sits on columns 5 → 11 (x = 522.67 at 1440) -->
+  <div class="canvas">
+    <!-- Title sits on column 5 → 11 -->
     <div class="grid title-row">
       <h1 class="t-display">
         Bespoke English coaching<br />
         for defining moments.
       </h1>
     </div>
-
-    <div class="wrapper">
-      <!-- Full-width frame, 1440 × 1562 at the canvas width (aspect 1440/1562); photo is cropped inside it exactly as in Figma -->
-      <figure class="profile">
-        <Image
-          src={profile}
-          alt="Madeleine Cooke"
-          widths={[1280, 1920, 2731]}
-          sizes="(min-width: 1600px) 1570px, 109vw"
-          format="webp"
-          quality={82}
-          loading="eager"
-        />
-      </figure>
-    </div>
   </div>
+
+  <!-- Photo runs the full width of the viewport (outside the capped canvas).
+       Frame is 1600 × 1736 at 1600 (aspect 1600/1736), cropped inside exactly as in Figma -->
+  <figure class="profile">
+    <Image
+      src={profile}
+      alt="Madeleine Cooke"
+      widths={[1280, 1920, 2731]}
+      sizes="109vw"
+      format="webp"
+      quality={82}
+      loading="eager"
+    />
+  </figure>
 </section>
 
 <style>
@@ -36,8 +35,6 @@ import profile from '../assets/profile.png';
     color: var(--text-inverted);
     padding-top: var(--canvas-horizon);
     padding-bottom: 80px;
-  }
-  .stack {
     display: flex;
     flex-direction: column;
     gap: 80px;
@@ -45,11 +42,10 @@ import profile from '../assets/profile.png';
   .title-row h1 {
     grid-column: 5 / span 7;
   }
-  /* Photo runs edge to edge of the canvas: no side margin */
   .profile {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1440 / 1562;
+    aspect-ratio: 1600 / 1736;
     width: 100%;
   }
   .profile :global(img) {
@@ -65,7 +61,7 @@ import profile from '../assets/profile.png';
     .title-row h1 {
       grid-column: 1 / -1;
     }
-    .stack {
+    .hero {
       gap: 48px;
     }
   }
