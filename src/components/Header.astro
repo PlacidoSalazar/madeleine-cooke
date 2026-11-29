@@ -19,16 +19,31 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 </header>
 
 <script>
-  // Header shrinks from 140px to 96px once the page is scrolled, so the fixed bar takes less height.
-  // Small hysteresis (on at 24px, off at 8px) so it never flips back and forth at the threshold.
+  // Scroll behaviour:
+  //  · shrinks from 140px to 96px once the page is scrolled (hysteresis: on at 24px, off at 8px)
+  //  · hides on scroll down, comes back on scroll up (and always at the very top)
   const header = document.querySelector<HTMLElement>('.header');
   if (header) {
+    let lastY = window.scrollY;
+    const THRESHOLD = 6; // ignore tiny jitters (trackpads, Lenis easing)
     const update = () => {
-      const y = window.scrollY;
+      const y = Math.max(window.scrollY, 0);
       if (y > 24) header.classList.add('is-scrolled');
       else if (y < 8) header.classList.remove('is-scrolled');
+
+      const delta = y - lastY;
+      if (y < 8) {
+        header.classList.remove('is-hidden');
+      } else if (delta > THRESHOLD && y > header.offsetHeight) {
+        header.classList.add('is-hidden');
+      } else if (delta < -THRESHOLD) {
+        header.classList.remove('is-hidden');
+      }
+      if (Math.abs(delta) > THRESHOLD) lastY = y;
     };
     window.addEventListener('scroll', update, { passive: true });
+    // Keyboard users tabbing into the header should always see it
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
     update();
   }
 </script>
@@ -43,7 +58,12 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     z-index: 10;
     height: var(--header-height);
     background: var(--surface-inverted);
-    transition: height 0.3s ease;
+    transition:
+      height 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .header.is-hidden {
+    transform: translateY(-100%);
   }
   .header.is-scrolled {
     --header-height: 96px;
