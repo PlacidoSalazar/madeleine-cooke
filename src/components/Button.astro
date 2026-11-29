@@ -7,7 +7,8 @@ interface Props {
   arrow?: boolean;
 }
 
-const { href = '#', variant = 'outline', active = false, external = false, arrow = external } = Astro.props;
+// External links open in a new tab but show no arrow (Figma: "Icon after" is off); pass arrow to opt in
+const { href = '#', variant = 'outline', active = false, external = false, arrow = false } = Astro.props;
 ---
 
 <a
