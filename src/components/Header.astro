@@ -18,20 +18,47 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   </div>
 </header>
 
+<script>
+  // Header shrinks from 140px to 96px once the page is scrolled, so the fixed bar takes less height.
+  // Small hysteresis (on at 24px, off at 8px) so it never flips back and forth at the threshold.
+  const header = document.querySelector<HTMLElement>('.header');
+  if (header) {
+    const update = () => {
+      const y = window.scrollY;
+      if (y > 24) header.classList.add('is-scrolled');
+      else if (y < 8) header.classList.remove('is-scrolled');
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+
 <style>
-  /* Figma: 1440 × 152 = 56 + 40 + 56, 80px side margin, solid dark surface.
-     No backdrop blur: the fill is opaque so it was invisible, and it made scrolling flicker. */
+  /* Figma: 140px tall at the top (content 40px, centred), 80px side margin, solid dark surface.
+     Scrolled: 96px. No backdrop blur: the fill is opaque so it was invisible, and it made scrolling flicker. */
   .header {
+    --header-height: 140px;
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 10;
+    height: var(--header-height);
     background: var(--surface-inverted);
+    transition: height 0.3s ease;
+  }
+  .header.is-scrolled {
+    --header-height: 96px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header {
+      transition: none;
+    }
   }
   .inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 56px var(--canvas-margin);
+    height: 100%;
+    padding-inline: var(--canvas-margin);
   }
   .logo img {
     width: 149.183px;
@@ -43,9 +70,11 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     gap: var(--canvas-gutter);
   }
 
+  /* Mobile keeps the compact 96px bar at all times */
   @media (max-width: 720px) {
-    .inner {
-      padding-block: 28px;
+    .header,
+    .header.is-scrolled {
+      --header-height: 96px;
     }
     .nav {
       gap: 16px;
