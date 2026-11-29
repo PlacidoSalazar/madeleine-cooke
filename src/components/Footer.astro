@@ -1,24 +1,23 @@
 ---
 import Button from './Button.astro';
+import { whatsappHref } from '../data/contact';
 ---
 
 <footer class="footer" id="contact">
   <div class="canvas inner">
     <div class="grid top">
-      <!-- Contact block sits on column 5 (x = 522.67 at 1440) -->
-      <div class="col">
-        <p class="name">Madeleine Cooke</p>
-        <div class="group">
-          <Button variant="link" href="tel:+34666333222">+34 666 333 222</Button>
-          <Button variant="link" href="mailto:hello@madeleine-cooke.com">hello@madeleine-cooke.com</Button>
-        </div>
-        <div class="group">
-          <Button variant="link" href="#" external>LinkedIn</Button>
-          <Button variant="link" href="#" external>Instagram</Button>
-        </div>
+      <!-- Figma grid: name cols 1–2 · contact cols 5–7 · button cols 11–12 (right-aligned) -->
+      <p class="name">Madeleine Cooke</p>
+      <div class="contact">
+        <Button variant="link" href="tel:+34666333222">+34 666 333 222</Button>
+        <Button variant="link" href="mailto:hello@madeleine-cooke.com">hello@madeleine-cooke.com</Button>
+        <Button variant="link" href="#" external>LinkedIn</Button>
+        <Button variant="link" href="#" external>Instagram</Button>
+      </div>
+      <div class="cta">
+        <Button variant="solid" href={whatsappHref} external>Book a consultation</Button>
       </div>
     </div>
-
   </div>
 </footer>
 
@@ -36,28 +35,34 @@ import Button from './Button.astro';
   }
   .top {
     padding-inline: 0;
-    row-gap: 396px;
-  }
-  .col {
-    grid-column: 5;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-title-body);
-    min-width: 300px;
+    align-items: start;
+    min-height: 186px; /* Figma: Items grid is 186px tall → footer 346px */
   }
   .name {
+    grid-column: 1 / span 2;
     font-weight: var(--body-weight);
     font-size: var(--body-size);
     line-height: var(--body-leading);
   }
-  .group {
+  .contact {
+    grid-column: 5 / span 3;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
   }
+  .cta {
+    grid-column: 11 / span 2;
+    justify-self: end;
+  }
   @media (max-width: 720px) {
-    .col {
+    .top {
+      row-gap: var(--spacing-title-body);
+    }
+    .name,
+    .contact,
+    .cta {
       grid-column: 1 / -1;
+      justify-self: start;
     }
   }
 </style>

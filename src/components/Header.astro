@@ -1,10 +1,7 @@
 ---
 import Button from './Button.astro';
 
-// Temporary: Plácido's own number for testing — swap for Madeleine's later.
-const whatsappNumber = '34608413983';
-const whatsappMessage = 'Hola Madeleine, me gustaría reservar una consulta.';
-const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+import { whatsappHref } from '../data/contact';
 ---
 
 <header class="header">
