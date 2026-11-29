@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../assets/profile.png';
+import profile from '../assets/profile.jpg';
 ---
 
 <section class="hero" id="overview">
@@ -15,13 +15,13 @@ import profile from '../assets/profile.png';
   </div>
 
   <!-- Photo runs the full width of the viewport (outside the capped canvas).
-       Frame is 1600 × 1736 at 1600 (aspect 1600/1736), cropped inside exactly as in Figma -->
+       Photo is the 1440 × 900 crop exported from Figma (aspect 1440/900) -->
   <figure class="profile">
     <Image
       src={profile}
       alt="Madeleine Cooke"
-      widths={[1280, 1920, 2731]}
-      sizes="109vw"
+      widths={[1440, 2160, 2880]}
+      sizes="100vw"
       format="webp"
       quality={82}
       loading="eager"
@@ -44,16 +44,14 @@ import profile from '../assets/profile.png';
   .profile {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1600 / 1736;
+    aspect-ratio: 1440 / 900;
     width: 100%;
   }
   .profile :global(img) {
-    position: absolute;
-    max-width: none;
-    width: 109.08%;
-    height: 150.84%;
-    left: -0.54%;
-    top: -24.92%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   @media (max-width: 720px) {

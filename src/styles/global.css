@@ -1,7 +1,7 @@
 /*
   Madeleine Cooke — design tokens (from Figma variables)
-  Canvas: designed at 1600 and capped at 1600 on desktop · margin 80 · gutter 48 · 12 columns
-  Column width at 1600 = (1600 - 2*80 - 11*48) / 12 = 76px · a 4-column card = 448px
+  Canvas: designed at 1440 and capped at 1440 on desktop · margin 80 · gutter 48 · 12 columns
+  Column width at 1440 = (1440 - 2*80 - 11*48) / 12 = 62.67px · testimonial card is a fixed 448px (Figma Card-Width)
   The hero photo is the exception: it runs the full width of the viewport.
 */
 
@@ -63,7 +63,7 @@
   --cta-leading: 28px;
 
   /* Layout */
-  --canvas-width: 1600px;
+  --canvas-width: 1440px;
   --canvas-margin: 80px;
   --canvas-gutter: 48px;
   --canvas-horizon: 300px;

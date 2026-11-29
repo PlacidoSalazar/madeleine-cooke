@@ -123,7 +123,7 @@ const items = [
     container-type: inline-size;
     --span: 4;
     --col: calc((min(100cqw, var(--canvas-width)) - 2 * var(--canvas-margin) - 11 * var(--canvas-gutter)) / 12);
-    --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1));
+    --card: 448px; /* Figma Card-Width (desktop) */
   }
   .items {
     list-style: none;
@@ -167,7 +167,7 @@ const items = [
     height: 26px;
   }
 
-  /* 6 hairlines, 1px tall, 2px apart, sharing the width of one card (448 at 1600) */
+  /* 6 hairlines, 1px tall, 2px apart, sharing the width of one card (448 on desktop) */
   .pagination {
     display: flex;
     gap: var(--space-2);
@@ -188,6 +188,7 @@ const items = [
   @media (max-width: 1100px) {
     .slider-wrap {
       --span: 6;
+      --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1));
     }
   }
   @media (max-width: 720px) {
