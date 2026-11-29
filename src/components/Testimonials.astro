@@ -121,9 +121,10 @@ const items = [
      cqw is measured on .slider-wrap (full width, no padding) */
   .slider-wrap {
     container-type: inline-size;
-    --span: 4;
+    --span: 6;
     --col: calc((min(100cqw, var(--canvas-width)) - 2 * var(--canvas-margin) - 11 * var(--canvas-gutter)) / 12);
-    --card: 448px; /* Figma Card-Width (desktop) */
+    --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1)); /* 6 cols = 616 at 1440, two cards fill the canvas */
+    --pagination-w: 448px; /* Figma: pagination stays 448 */
   }
   .items {
     list-style: none;
@@ -171,7 +172,7 @@ const items = [
   .pagination {
     display: flex;
     gap: var(--space-2);
-    width: var(--card);
+    width: var(--pagination-w);
     margin: var(--spacing-title-body) auto 0; /* 24px under the slider */
   }
   .dot {
@@ -187,8 +188,7 @@ const items = [
   /* Tablet: 6 columns per card (2 visible) so cards stay readable */
   @media (max-width: 1100px) {
     .slider-wrap {
-      --span: 6;
-      --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1));
+      --pagination-w: var(--card);
     }
   }
   @media (max-width: 720px) {
