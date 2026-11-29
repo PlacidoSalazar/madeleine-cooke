@@ -73,7 +73,7 @@
   --spacing-title-body: 24px; /* title → body */
   --spacing-body-action: 24px; /* body → button / author */
   --spacing-item: 64px; /* between items (Programme) */
-  --spacing-section-title: 96px; /* section title → content */
+  --spacing-section-title: 40px; /* section title → content (Clients, Testimonials) */
   --spacing-section: 128px; /* between sections */
 }
 
@@ -169,7 +169,6 @@ a {
     --canvas-horizon: 160px;
     /* Spacing: Figma "Mobile" mode of Spacing */
     --spacing-item: 48px;
-    --spacing-section-title: 64px;
     --spacing-section: 96px;
     /* Type: Figma "Mobile" mode of Typography Semantics */
     --display-size: 32px;
