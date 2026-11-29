@@ -76,6 +76,9 @@
   --spacing-compact: 16px; /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
   --spacing-item: 64px; /* between items (Programme) */
   --spacing-section-title: 40px; /* section title → content, carousel → pagination */
+  --spacing-title-media: 80px; /* hero title ↔ photo */
+  --spacing-grid-row: 104px; /* text sections: label ↔ content when stacked */
+  --spacing-footer-top: 80px; /* footer top padding */
   --spacing-section: 128px; /* between sections */
 }
 
@@ -172,6 +175,8 @@ a {
     /* Spacing: Figma "Mobile" mode of Spacing */
     --spacing-item: 48px;
     --spacing-section: 96px;
+    --spacing-title-media: 48px;
+    --spacing-grid-row: 24px;
     /* Type: Figma "Mobile" mode of Typography Semantics */
     --display-size: 32px;
     --display-leading: 40px;

@@ -36,7 +36,7 @@ import profile from '../assets/profile.jpg';
     padding-top: var(--canvas-horizon);
     display: flex;
     flex-direction: column;
-    gap: 80px;
+    gap: var(--spacing-title-media);
   }
   .title-row h1 {
     grid-column: 5 / span 7;
@@ -57,9 +57,6 @@ import profile from '../assets/profile.jpg';
   @media (max-width: 720px) {
     .title-row h1 {
       grid-column: 1 / -1;
-    }
-    .hero {
-      gap: 48px;
     }
   }
 </style>

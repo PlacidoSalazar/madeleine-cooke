@@ -17,7 +17,7 @@ const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
 
 <style>
   .section {
-    row-gap: 104px;
+    row-gap: var(--spacing-grid-row);
   }
   .title {
     grid-column: 1;
@@ -36,13 +36,10 @@ const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
     line-height: 1.55;
   }
   .content :global(p + p) {
-    margin-top: 16px;
+    margin-top: var(--spacing-compact);
   }
 
   @media (max-width: 720px) {
-    .section {
-      row-gap: 24px;
-    }
     .title,
     .content {
       grid-column: 1 / -1;
