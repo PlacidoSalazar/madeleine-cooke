@@ -54,7 +54,7 @@
   --h3-leading: 36px;
   --body-weight: 350;
   --body-size: 18px;
-  --body-leading: 26px;
+  --body-leading: 28px;
   --body-small-size: 16px;
   --body-small-leading: 28px;
   --body-xsmall-size: 14px;
@@ -180,7 +180,7 @@ a {
     --h3-size: 20px;
     --h3-leading: 28px;
     --body-size: 15px;
-    --body-leading: 22px;
+    --body-leading: 24px;
     --body-small-size: 14px;
     --body-small-leading: 24px;
   }
