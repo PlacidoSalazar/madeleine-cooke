@@ -59,8 +59,8 @@ const items = [
   </div>
 
   <!-- Same total width as one card (4 columns), centred: columns 5–8 on desktop -->
-  <div class="pagination" aria-hidden="true">
-    {items.map((_, i) => <span class:list={['dot', { 'is-active': i === 0 }]} />)}
+  <div class="pagination" role="group" aria-label="Testimonials">
+    {items.map((_, i) => <button type="button" class:list={['dot', { 'is-active': i === 0 }]} aria-label={`Show testimonial ${i + 1}`} />)}
   </div>
   </div>
 </section>
@@ -83,10 +83,77 @@ const items = [
           active = i;
         }
       });
+      // At the very end the last cards can't reach the left edge: light the last dot
+      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2) active = items.length - 1;
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
     };
     slider.addEventListener('scroll', update, { passive: true });
     update();
+
+    // Mouse drag-to-scroll (touch and trackpads already scroll natively).
+    // While dragging, snapping is off so the cards follow the cursor; on release the slider
+    // settles on a card, moving to the next/previous one after a short flick.
+    const padLeft = () => parseFloat(getComputedStyle(slider).paddingLeft);
+    const nearest = () => {
+      let idx = 0;
+      let best = Infinity;
+      items.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft - padLeft() - slider.scrollLeft);
+        if (d < best) {
+          best = d;
+          idx = i;
+        }
+      });
+      return idx;
+    };
+    let dragging = false;
+    let startX = 0;
+    let startLeft = 0;
+    let startIdx = 0;
+    let moved = 0;
+
+    slider.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      moved = 0;
+      startX = e.clientX;
+      startLeft = slider.scrollLeft;
+      startIdx = nearest();
+      slider.classList.add('is-dragging');
+      slider.setPointerCapture(e.pointerId);
+    });
+    slider.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      slider.scrollLeft = startLeft - dx;
+    });
+    const release = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      let idx = nearest();
+      if (idx === startIdx) idx = dx < -50 ? startIdx + 1 : dx > 50 ? startIdx - 1 : startIdx;
+      idx = Math.max(0, Math.min(items.length - 1, idx));
+      const max = slider.scrollWidth - slider.clientWidth;
+      const target = Math.min(max, Math.max(0, items[idx].offsetLeft - padLeft()));
+      slider.classList.remove('is-dragging');
+      slider.scrollTo({ left: target, behavior: 'smooth' });
+    };
+    slider.addEventListener('pointerup', release);
+    slider.addEventListener('pointercancel', release);
+    // Don't follow links / select text when the gesture was a drag
+    slider.addEventListener('click', (e) => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    slider.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Clickable pagination: jump to that card (the last ones stop at the end of the track)
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const max = slider.scrollWidth - slider.clientWidth;
+        const target = Math.min(max, Math.max(0, items[i].offsetLeft - padLeft()));
+        slider.scrollTo({ left: target, behavior: 'smooth' });
+      });
+    });
   }
 </script>
 
@@ -116,6 +183,17 @@ const items = [
   }
   .slider::-webkit-scrollbar {
     display: none;
+  }
+  /* Mouse users can drag the cards */
+  @media (pointer: fine) {
+    .slider {
+      cursor: grab;
+    }
+  }
+  .slider.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
   }
   /* Cards snap to the 12-col grid: each one spans --span columns, gap = gutter.
      cqw is measured on .slider-wrap (full width, no padding) */
@@ -178,8 +256,22 @@ const items = [
   .dot {
     flex: 1 1 0;
     height: 1px;
+    padding: 0;
+    border: 0;
     background: var(--gray-200);
     transition: background-color 0.2s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  /* The line is 1px tall: a taller invisible hit area makes it easy to click */
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: -14px 0;
+  }
+  .dot:focus-visible {
+    outline: 1px solid var(--accent-primary);
+    outline-offset: 6px;
   }
   .dot.is-active {
     background: var(--accent-primary);
