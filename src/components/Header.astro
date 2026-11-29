@@ -19,14 +19,13 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 </header>
 
 <style>
-  /* Figma: 1440 × 152 = 56 + 40 + 56, 80px side margin, blurred dark surface */
+  /* Figma: 1440 × 152 = 56 + 40 + 56, 80px side margin, solid dark surface.
+     No backdrop blur: the fill is opaque so it was invisible, and it made scrolling flicker. */
   .header {
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 10;
     background: var(--surface-inverted);
-    backdrop-filter: blur(12.5px);
-    -webkit-backdrop-filter: blur(12.5px);
   }
   .inner {
     display: flex;
