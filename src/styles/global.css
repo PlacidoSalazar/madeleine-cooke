@@ -74,7 +74,7 @@
   --spacing-title-body: 24px; /* title → body */
   --spacing-body-action: 24px; /* body → button / author */
   --spacing-compact: 16px; /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
-  --spacing-pagination: 32px; /* tallest card → pagination lines */
+  --spacing-pagination: 40px; /* tallest card → pagination lines */
   --spacing-item: 64px; /* between items (Programme) */
   --spacing-section-title: 40px; /* section title → content (Clients, Testimonials) */
   --spacing-section: 128px; /* between sections */
