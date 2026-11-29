@@ -84,10 +84,14 @@ const items = [
         }
       });
       // At the very end the last cards can't reach the left edge: light the last dot
-      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2) active = items.length - 1;
+      // (only when the track really scrolls and has moved: at load, before layout settles, max is ~0)
+      const max = slider.scrollWidth - slider.clientWidth;
+      if (max > 4 && slider.scrollLeft > 0 && slider.scrollLeft >= max - 2) active = items.length - 1;
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
     };
     slider.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
     update();
 
     // Mouse drag-to-scroll (touch and trackpads already scroll natively).
