@@ -34,7 +34,7 @@ const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
     font-size: var(--body-size);
   }
   .content :global(p) {
-    line-height: 1.55;
+    line-height: var(--body-leading);
   }
   .content :global(p + p) {
     margin-top: var(--spacing-compact);
