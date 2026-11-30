@@ -49,17 +49,17 @@
   --display-leading: 56px;
   --display-kerning: -1px;
   --h2-size: 32px;
-  --h2-leading: 36px;
-  --h3-size: 26px;
-  --h3-leading: 36px;
+  --h2-leading: 40px;
+  --h3-size: 24px;
+  --h3-leading: 32px;
   --body-weight: 350;
   --body-size: 18px;
   --body-leading: 28px;
   --body-small-size: 16px;
-  --body-small-leading: 28px;
+  --body-small-leading: 24px;
   --body-xsmall-size: 14px;
-  --body-xsmall-leading: 16px;
-  --cta-size: 15px;
+  --body-xsmall-leading: 20px;
+  --cta-size: 16px;
   --cta-leading: 28px;
 
   /* Layout */
@@ -220,5 +220,7 @@ a {
     --body-leading: 24px;
     --body-small-size: 14px;
     --body-small-leading: 24px;
+    --body-xsmall-leading: 16px;
+    --cta-size: 15px;
   }
 }
