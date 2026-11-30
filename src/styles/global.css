@@ -75,7 +75,8 @@
   --spacing-content: 24px; /* between content blocks: title → body, body → button / author */
   --spacing-compact: 16px; /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
   --spacing-item: 64px; /* between items (Programme) */
-  --spacing-section-title: 40px; /* section title → content, carousel → pagination */
+  --spacing-section-title: 40px; /* section title → content */
+  --spacing-pagination: 56px; /* tallest testimonial card → pagination */
   --spacing-title-media: 80px; /* hero title ↔ photo */
   --spacing-grid-row: 104px; /* text sections: label ↔ content when stacked */
   --spacing-footer-top: 80px; /* footer top padding */
@@ -204,6 +205,7 @@ a {
     --canvas-horizon: 160px;
     /* Spacing: Figma "Mobile" mode of Spacing */
     --spacing-item: 48px;
+    --spacing-pagination: 40px;
     --spacing-section: 96px;
     --spacing-title-media: 48px;
     --spacing-grid-row: 24px;
