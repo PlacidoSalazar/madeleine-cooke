@@ -5,14 +5,15 @@ interface Props {
   span?: number; // how many columns the content spans, starting at col 5
   maxWidth?: number; // optional fixed text width in px (Figma uses 578 for Approach)
   id?: string;
+  revealContent?: boolean; // false when the slotted content marks its own reveal targets
 }
-const { title, span = 5, maxWidth, id } = Astro.props;
+const { title, span = 5, maxWidth, id, revealContent = true } = Astro.props;
 const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
 ---
 
-<section class="grid canvas section" id={id} style={style}>
-  <h2 class="t-h2 title">{title}</h2>
-  <div class="content"><slot /></div>
+<section class="grid canvas section" id={id} style={style} data-reveal-group data-reveal-step="110">
+  <h2 class="t-h2 title" data-reveal>{title}</h2>
+  <div class="content" data-reveal={revealContent ? 'children' : undefined}><slot /></div>
 </section>
 
 <style>

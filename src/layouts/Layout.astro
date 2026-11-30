@@ -19,6 +19,17 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <script is:inline>
+      // Arms the scroll reveal before first paint (no flash). Skipped for reduced motion.
+      // Failsafe: if the reveal script never reports ready, show everything.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var root = document.documentElement;
+        root.classList.add('js-reveal');
+        setTimeout(function () {
+          if (!root.dataset.revealReady) root.classList.remove('js-reveal');
+        }, 4000);
+      }
+    </script>
   </head>
   <body>
     <slot />
@@ -26,6 +37,7 @@ const {
     <script>
       import Lenis from 'lenis';
       import 'lenis/dist/lenis.css';
+      import '../scripts/reveal';
 
       // Smooth scroll, skipped for people who prefer reduced motion
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

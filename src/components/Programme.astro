@@ -20,8 +20,8 @@ const items = [
 ];
 ---
 
-<TextSection title="Programme" span={6} id="programme">
-  <div class="items">
+<TextSection title="Programme" span={6} id="programme" revealContent={false}>
+  <div class="items" data-reveal="children">
     {
       items.map((item) => (
         <article class="item">

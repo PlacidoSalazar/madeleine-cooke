@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import profile from '../assets/profile.jpg';
 ---
 
-<section class="hero" id="overview">
+<section class="hero" id="overview" data-reveal-group data-reveal-step="320">
   <div class="canvas">
     <!-- Title sits on column 5 → 11 -->
     <div class="grid title-row">
-      <h1 class="t-display">
+      <h1 class="t-display" data-reveal>
         Bespoke English coaching<br />
         for defining moments.
       </h1>
@@ -16,7 +16,7 @@ import profile from '../assets/profile.jpg';
 
   <!-- Photo runs the full width of the viewport (outside the capped canvas).
        Photo is the 1440 × 900 crop exported from Figma (aspect 1440/900) -->
-  <figure class="profile">
+  <figure class="profile" data-reveal="fade">
     <Image
       src={profile}
       alt="Madeleine Cooke"

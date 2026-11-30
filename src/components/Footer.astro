@@ -3,18 +3,18 @@ import Button from './Button.astro';
 import { whatsappHref } from '../data/contact';
 ---
 
-<footer class="footer" id="contact">
+<footer class="footer" id="contact" data-reveal-group data-reveal-step="140">
   <div class="canvas inner">
     <div class="grid top">
       <!-- Figma grid: name cols 1–2 · contact cols 5–7 · button cols 11–12 (right-aligned) -->
-      <p class="name">Madeleine Cooke</p>
-      <div class="contact">
+      <p class="name" data-reveal>Madeleine Cooke</p>
+      <div class="contact" data-reveal>
         <Button variant="link" href="tel:+34666333222">+34 666 333 222</Button>
         <Button variant="link" href="mailto:hello@madeleine-cooke.com">hello@madeleine-cooke.com</Button>
         <Button variant="link" href="#" external>LinkedIn</Button>
         <Button variant="link" href="#" external>Instagram</Button>
       </div>
-      <div class="cta">
+      <div class="cta" data-reveal>
         <Button variant="solid" href={whatsappHref} external>Book a consultation</Button>
       </div>
     </div>

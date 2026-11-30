@@ -82,6 +82,36 @@
   --spacing-section: 128px; /* between sections */
 }
 
+/* ---------- Reveal: staggered fade-in on scroll (src/scripts/reveal.ts) ----------
+   Only active when Layout adds .js-reveal to <html> (JS on, no reduced-motion), so without
+   JS or with reduced motion everything is simply visible. Slow, soft, short drift. */
+:root {
+  --reveal-distance: 12px;
+  --reveal-duration: 1100ms;
+  --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.js-reveal :is([data-reveal]:not([data-reveal='children']), [data-reveal='children'] > *) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease),
+    transform calc(var(--reveal-duration) * 1.1) var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-reveal [data-reveal='fade'] {
+  --reveal-distance: 0px;
+  --reveal-duration: 1400ms;
+}
+
+.js-reveal :is([data-reveal]:not([data-reveal='children']), [data-reveal='children'] > *).is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
 *,
 *::before,
 *::after {

@@ -5,11 +5,11 @@ import { whatsappHref } from '../data/contact';
 ---
 
 <header class="header">
-  <div class="canvas inner">
-    <a href="/" class="logo" aria-label="Madeleine Cooke">
+  <div class="canvas inner" data-reveal-group data-reveal-delay="700" data-reveal-step="140">
+    <a href="/" class="logo" aria-label="Madeleine Cooke" data-reveal="fade">
       <img src="/icons/logo-header.svg" alt="Madeleine Cooke" width="149.183" height="15" />
     </a>
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="Primary" data-reveal="fade">
       <Button variant="solid" href={whatsappHref} external arrow={false}>Book a consultation</Button>
     </nav>
   </div>

@@ -15,10 +15,10 @@ const logos = [
 ];
 ---
 
-<section class="clients">
+<section class="clients" data-reveal-group data-reveal-step="70">
   <div class="canvas">
-    <h2 class="t-h2 title">Selected clients</h2>
-    <ul class="logos">
+    <h2 class="t-h2 title" data-reveal>Selected clients</h2>
+    <ul class="logos" data-reveal="children">
       {
         logos.map((logo) => (
           <li class="cell">
