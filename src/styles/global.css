@@ -55,8 +55,6 @@
   --body-weight: 350;
   --body-size: 16px;
   --body-leading: 24px;
-  --body-small-size: 16px;
-  --body-small-leading: 24px;
   --body-xsmall-size: 14px;
   --body-xsmall-leading: 20px;
   --cta-size: 16px;
@@ -218,8 +216,6 @@ a {
     --h3-leading: 28px;
     --body-size: 15px;
     --body-leading: 24px;
-    --body-small-size: 14px;
-    --body-small-leading: 24px;
     --body-xsmall-leading: 16px;
     --cta-size: 15px;
   }
