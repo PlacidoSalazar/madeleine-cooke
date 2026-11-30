@@ -11,7 +11,7 @@ const { title, span = 5, maxWidth, id, revealContent = true } = Astro.props;
 const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
 ---
 
-<section class="grid canvas section" id={id} style={style} data-reveal-group data-reveal-step="110">
+<section class="grid canvas section" id={id} style={style} data-reveal-group data-reveal-step="200">
   <h2 class="t-h2 title" data-reveal>{title}</h2>
   <div class="content" data-reveal={revealContent ? 'children' : undefined}><slot /></div>
 </section>

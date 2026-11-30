@@ -15,8 +15,8 @@
 
 const root = document.documentElement;
 
-const MAX_DELAY = 800; // never make anyone wait longer than this for a single element
-const DEFAULT_STEP = 90;
+const MAX_DELAY = 1600; // never make anyone wait longer than this for a single element
+const DEFAULT_STEP = 150;
 const FONT_WAIT = 700; // wait this long at most for the web fonts, so text doesn't swap mid-fade
 
 interface Batch {
