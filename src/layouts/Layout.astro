@@ -34,10 +34,24 @@ const {
   <body>
     <slot />
 
+    <!-- Grid overlay: 12 soft-pink columns on the live grid, toggled from the footer name -->
+    <div class="grid-overlay" aria-hidden="true">
+      <div class="grid canvas">
+        {Array.from({ length: 12 }, () => <span />)}
+      </div>
+    </div>
+
     <script>
       import Lenis from 'lenis';
       import 'lenis/dist/lenis.css';
       import '../scripts/reveal';
+
+      // Grid overlay toggle (footer name)
+      const gridToggle = document.querySelector<HTMLButtonElement>('[data-grid-toggle]');
+      gridToggle?.addEventListener('click', () => {
+        const on = document.documentElement.classList.toggle('show-grid');
+        gridToggle.setAttribute('aria-pressed', String(on));
+      });
 
       // Smooth scroll, skipped for people who prefer reduced motion
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

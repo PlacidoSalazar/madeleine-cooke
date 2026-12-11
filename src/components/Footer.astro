@@ -7,7 +7,8 @@ import { whatsappHref } from '../data/contact';
   <div class="canvas inner">
     <div class="grid top">
       <!-- Figma grid: name cols 1–2 · contact cols 5–7 · button cols 11–12 (right-aligned) -->
-      <p class="name" data-reveal>Madeleine Cooke</p>
+      <!-- Clicking the name toggles the 12-column grid overlay (Layout.astro) -->
+      <button type="button" class="name" data-grid-toggle aria-pressed="false" data-reveal>Madeleine Cooke</button>
       <div class="contact" data-reveal>
         <Button variant="link" href="tel:+34666333222">+34 666 333 222</Button>
         <Button variant="link" href="mailto:hello@madeleine-cooke.com">hello@madeleine-cooke.com</Button>
@@ -38,6 +39,15 @@ import { whatsappHref } from '../data/contact';
   }
   .name {
     grid-column: 1 / span 2;
+    justify-self: start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
     font-weight: var(--body-weight);
     font-size: var(--body-size);
     line-height: var(--body-leading);
