@@ -1,6 +1,6 @@
 /*
   Madeleine Cooke — design tokens (from Figma variables)
-  Canvas: designed at 1440 and capped at 1440 on desktop · margin 80 · gutter 48 · 12 columns
+  Canvas: designed at 1440, fluid on desktop up to a 1920 max-width · margin 80 · gutter 48 · 12 columns
   Column width at 1440 = (1440 - 2*80 - 11*48) / 12 = 62.67rem · testimonial card is a fixed 448rem (Figma Card-Width)
   The hero photo is the exception: it runs the full width of the viewport.
 */
@@ -124,10 +124,11 @@
   box-sizing: border-box;
 }
 
-/* Fluid: 1rem = 1 design px at 1440 and scales with the viewport (same technique as madeleine-cooke.com).
-   At <=1100 it falls back to 1px so the tablet/mobile tokens stay real pixels. */
+/* Fluid: 1rem = 1 design px at 1440 and scales with the viewport (same technique as madeleine-cooke.com),
+   stopping at 1920 (1rem = 1.333px), where the canvas caps. At <=1100 it falls back to 1px so the
+   tablet/mobile tokens stay real pixels. */
 html {
-  font-size: 0.069444vw; /* 100vw / 1440 */
+  font-size: min(calc(100vw / 1440), calc(1920px / 1440));
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
@@ -164,9 +165,11 @@ a {
   width: 100%;
 }
 
-/* Section/page wrapper: fluid, full width (no cap) */
+/* Section/page wrapper: fluid up to 1920, then capped and centred (1440rem = 100vw below 1920, 1920px above) */
 .canvas {
   width: 100%;
+  max-width: var(--canvas-width);
+  margin-inline: auto;
 }
 
 /* ---------- Type styles ---------- */
