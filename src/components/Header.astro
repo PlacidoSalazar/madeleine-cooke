@@ -46,10 +46,10 @@ import { whatsappHref } from '../data/contact';
 </script>
 
 <style>
-  /* Figma: 140px tall at the top (content 40px, centred), 80px side margin, solid dark surface.
-     Scrolled: 96px. No backdrop blur: the fill is opaque so it was invisible, and it made scrolling flicker. */
+  /* Figma: 140rem tall at the top (content 40rem, centred), 80rem side margin, solid dark surface.
+     Scrolled: 96rem. No backdrop blur: the fill is opaque so it was invisible, and it made scrolling flicker. */
   .header {
-    --header-height: 140px;
+    --header-height: 140rem;
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 10;
@@ -63,7 +63,7 @@ import { whatsappHref } from '../data/contact';
     transform: translateY(-100%);
   }
   .header.is-scrolled {
-    --header-height: 96px;
+    --header-height: 96rem;
   }
   @media (prefers-reduced-motion: reduce) {
     .header {
@@ -78,8 +78,8 @@ import { whatsappHref } from '../data/contact';
     padding-inline: var(--canvas-margin);
   }
   .logo img {
-    width: 149.183px;
-    height: 15px;
+    width: 149.183rem;
+    height: 15rem;
   }
   .nav {
     display: flex;
@@ -87,11 +87,11 @@ import { whatsappHref } from '../data/contact';
     gap: var(--canvas-gutter);
   }
 
-  /* Mobile keeps the compact 96px bar at all times */
+  /* Mobile keeps the compact 96rem bar at all times */
   @media (max-width: 720px) {
     .header,
     .header.is-scrolled {
-      --header-height: 96px;
+      --header-height: 96rem;
     }
     .nav {
       gap: var(--spacing-compact);

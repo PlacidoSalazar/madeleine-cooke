@@ -8,7 +8,7 @@ interface Props {
   revealContent?: boolean; // false when the slotted content marks its own reveal targets
 }
 const { title, span = 5, maxWidth, id, revealContent = true } = Astro.props;
-const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}px` : '');
+const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}rem` : '');
 ---
 
 <section class="grid canvas section" id={id} style={style} data-reveal-group data-reveal-step="200">

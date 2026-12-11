@@ -174,7 +174,7 @@ const items = [
     color: var(--text-primary);
   }
 
-  /* Horizontal slider: grid-fit cards, gutter from tokens, 80px margin, snaps to each card */
+  /* Horizontal slider: grid-fit cards, gutter from tokens, 80rem margin, snaps to each card */
   .slider {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -206,7 +206,7 @@ const items = [
     --span: 6;
     --col: calc((min(100cqw, var(--canvas-width)) - 2 * var(--canvas-margin) - 11 * var(--canvas-gutter)) / 12);
     --card: calc(var(--col) * var(--span) + var(--canvas-gutter) * (var(--span) - 1)); /* 6 cols = 616 at 1440, two cards fill the canvas */
-    --pagination-w: 448px; /* Figma: pagination stays 448 */
+    --pagination-w: 448rem; /* Figma: pagination stays 448 */
   }
   .items {
     list-style: none;
@@ -246,8 +246,8 @@ const items = [
     color: var(--text-secondary);
   }
   .author img {
-    width: 99px;
-    height: 26px;
+    width: 99rem;
+    height: 26rem;
   }
 
   /* 6 hairlines, 1px tall, 2px apart, sharing the width of one card (448 on desktop) */
@@ -255,7 +255,7 @@ const items = [
     display: flex;
     gap: var(--space-2);
     width: var(--pagination-w);
-    margin: var(--spacing-pagination) auto 0; /* 56px under the tallest card */
+    margin: var(--spacing-pagination) auto 0; /* 56rem under the tallest card */
   }
   .dot {
     flex: 1 1 0;
@@ -271,11 +271,11 @@ const items = [
   .dot::after {
     content: '';
     position: absolute;
-    inset: -14px 0;
+    inset: -14rem 0;
   }
   .dot:focus-visible {
     outline: 1px solid var(--accent-primary);
-    outline-offset: 6px;
+    outline-offset: 6rem;
   }
   .dot.is-active {
     background: var(--accent-primary);
