@@ -44,22 +44,22 @@
   --font-primary: 'TWK Ghost', Georgia, serif;
   --font-secondary: 'TWK Lausanne Pan', system-ui, sans-serif;
 
-  /* Type scale: size / leading / kerning. Fixed px (not rem): 1440 design size, growing to x1.125 at 1800 (body 16 -> 18), flat beyond.
+  /* Type scale: size / leading / kerning. Fixed px (not rem): 1440 design size, growing to x1.25 at 1800 (body 16 -> 20, headings and leadings in proportion), flat beyond.
      Layout is fluid (rem), type is clamped. */
-  --display-size: clamp(44px, calc(44px + (100vw - 1440px) * 0.015278), 49.5px);
-  --display-leading: clamp(56px, calc(56px + (100vw - 1440px) * 0.022222), 64px);
+  --display-size: clamp(44px, calc(44px + (100vw - 1440px) * 0.030556), 55px);
+  --display-leading: clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px);
   --display-kerning: -1px;
-  --h2-size: clamp(32px, calc(32px + (100vw - 1440px) * 0.011111), 36px);
-  --h2-leading: clamp(40px, calc(40px + (100vw - 1440px) * 0.011111), 44px);
-  --h3-size: clamp(24px, calc(24px + (100vw - 1440px) * 0.008333), 27px);
-  --h3-leading: clamp(32px, calc(32px + (100vw - 1440px) * 0.011111), 36px);
+  --h2-size: clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px);
+  --h2-leading: clamp(40px, calc(40px + (100vw - 1440px) * 0.027778), 50px);
+  --h3-size: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
+  --h3-leading: clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px);
   --body-weight: 350;
-  --body-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.005556), 18px);
-  --body-leading: clamp(24px, calc(24px + (100vw - 1440px) * 0.011111), 28px);
-  --body-xsmall-size: clamp(14px, calc(14px + (100vw - 1440px) * 0.004861), 15.75px);
-  --body-xsmall-leading: clamp(20px, calc(20px + (100vw - 1440px) * 0.011111), 24px);
-  --cta-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.005556), 18px);
-  --cta-leading: clamp(28px, calc(28px + (100vw - 1440px) * 0.011111), 32px);
+  --body-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px);
+  --body-leading: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
+  --body-xsmall-size: clamp(14px, calc(14px + (100vw - 1440px) * 0.009722), 17.5px);
+  --body-xsmall-leading: clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px);
+  --cta-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px);
+  --cta-leading: clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px);
 
   /* Layout */
   --canvas-width: 1440rem;
