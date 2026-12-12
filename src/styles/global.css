@@ -84,6 +84,30 @@
   --spacing-section: clamp(128px, calc(128px + (100vw - 1440px) * 0.088889), 160px); /* between sections */
 }
 
+/* 4px baseline: the fluid leading and vertical spacing snap to multiples of 4 (mobile values
+   below already are). Browsers without round() keep the continuous values above. */
+@supports (line-height: round(nearest, 10px, 4px)) {
+  :root {
+    --display-leading: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
+    --h2-leading: round(nearest, clamp(40px, calc(40px + (100vw - 1440px) * 0.027778), 50px), 4px);
+    --h3-leading: round(nearest, clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px), 4px);
+    --body-leading: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
+    --body-xsmall-leading: round(nearest, clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px), 4px);
+    --cta-leading: round(nearest, clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px), 4px);
+    --spacing-micro: round(nearest, clamp(4px, calc(4px + (100vw - 1440px) * 0.002778), 5px), 4px);
+    --spacing-paragraph: round(nearest, clamp(8px, calc(8px + (100vw - 1440px) * 0.005556), 10px), 4px);
+    --spacing-content: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
+    --spacing-compact: round(nearest, clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px), 4px);
+    --spacing-item: round(nearest, clamp(64px, calc(64px + (100vw - 1440px) * 0.044444), 80px), 4px);
+    --spacing-section-title: round(nearest, clamp(40px, calc(40px + (100vw - 1440px) * 0.027778), 50px), 4px);
+    --spacing-pagination: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
+    --spacing-title-media: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
+    --spacing-grid-row: round(nearest, clamp(104px, calc(104px + (100vw - 1440px) * 0.072222), 130px), 4px);
+    --spacing-footer-top: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
+    --spacing-section: round(nearest, clamp(128px, calc(128px + (100vw - 1440px) * 0.088889), 160px), 4px);
+  }
+}
+
 /* ---------- Reveal: staggered fade-in on scroll (src/scripts/reveal.ts) ----------
    Only active when Layout adds .js-reveal to <html> (JS on, no reduced-motion), so without
    JS or with reduced motion everything is simply visible. Slow, soft, short drift. */
