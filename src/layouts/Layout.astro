@@ -34,7 +34,8 @@ const {
   <body>
     <slot />
 
-    <!-- Grid overlay: 12 soft-pink columns on the live grid, toggled from the footer name -->
+    <!-- Grid overlay: 12 soft-pink columns + 4px baseline, toggled from the footer name -->
+    <div class="baseline-overlay" aria-hidden="true"></div>
     <div class="grid-overlay" aria-hidden="true">
       <div class="grid canvas">
         {Array.from({ length: 12 }, () => <span />)}

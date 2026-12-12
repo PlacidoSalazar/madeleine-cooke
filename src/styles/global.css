@@ -136,6 +136,7 @@ html {
 }
 
 body {
+  position: relative; /* anchors the baseline overlay to the full document */
   margin: 0;
   background: var(--surface-primary);
   color: var(--text-primary);
@@ -190,6 +191,23 @@ a {
 }
 .grid-overlay span {
   background: rgba(255, 170, 190, 0.28); /* soft pink */
+}
+/* 4px baseline: real px (type and vertical spacing are px, not rem). Absolute over the whole
+   document, so the lines scroll with the content instead of staying on the viewport. */
+.baseline-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 170, 190, 0.6) 0 1px,
+    transparent 1px 4px
+  );
+}
+.show-grid .baseline-overlay {
+  display: block;
 }
 
 /* ---------- Type styles ---------- */
