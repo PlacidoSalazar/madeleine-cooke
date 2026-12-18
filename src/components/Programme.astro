@@ -62,12 +62,12 @@ const items = [
   .body {
     max-width: 529rem;
   }
-  /* Programme copy uses the body style, 8rem between paragraphs */
+  /* Programme copy uses the body style, 16rem between paragraphs */
   .body :global(p) {
     line-height: var(--body-leading);
     text-wrap: balance;
   }
   .body :global(p + p) {
-    margin-top: var(--spacing-paragraph);
+    margin-top: var(--spacing-compact);
   }
 </style>
