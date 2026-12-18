@@ -31,13 +31,14 @@ const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}rem` : '');
     color: var(--text-secondary);
     font-family: var(--font-secondary);
     font-weight: var(--body-weight);
-    font-size: var(--body-size);
+    font-size: var(--body-large-size);
   }
   .content :global(p) {
-    line-height: var(--body-leading);
+    line-height: var(--body-large-leading);
+    text-wrap: pretty;
   }
   .content :global(p + p) {
-    margin-top: var(--spacing-compact);
+    margin-top: var(--spacing-paragraph);
   }
 
   @media (max-width: 720px) {

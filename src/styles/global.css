@@ -56,6 +56,9 @@
   --body-weight: 350;
   --body-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px);
   --body-leading: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
+  /* Body/Large (Figma, V1 frame): 18 / 1.4 at 1440, scaled x1.25 at 1800 like the rest. Used for running text in sections and testimonials. */
+  --body-large-size: clamp(18px, calc(18px + (100vw - 1440px) * 0.0125), 22.5px);
+  --body-large-leading: 1.4;
   --body-xsmall-size: clamp(14px, calc(14px + (100vw - 1440px) * 0.009722), 17.5px);
   --body-xsmall-leading: clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px);
   --cta-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px);
@@ -290,6 +293,9 @@ a {
     --h3-leading: 28rem;
     --body-size: 15rem;
     --body-leading: 24rem;
+    /* Mobile is not designed yet: Body/Large falls back to the regular body */
+    --body-large-size: 15rem;
+    --body-large-leading: 24rem;
     --body-xsmall-leading: 16rem;
     --cta-size: 15rem;
   }
