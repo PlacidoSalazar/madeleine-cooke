@@ -277,6 +277,7 @@ a {
     --canvas-gutter: 16rem;
     --canvas-horizon: 160rem;
     /* Spacing: Figma "Mobile" mode of Spacing */
+    --spacing-paragraph: 8px;
     --spacing-item: 48px;
     --spacing-pagination: 40px;
     --spacing-section: 96px;
