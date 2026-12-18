@@ -37,6 +37,11 @@ const style = `--span:${span}` + (maxWidth ? `;--max:${maxWidth}rem` : '');
     line-height: var(--body-leading);
     text-wrap: balance;
   }
+  /* A forced break stops the browser from balancing the lines after it, so each sentence block is its own block */
+  .content :global(.line) {
+    display: block;
+    text-wrap: balance;
+  }
   .content :global(p + p) {
     margin-top: var(--spacing-paragraph);
   }
