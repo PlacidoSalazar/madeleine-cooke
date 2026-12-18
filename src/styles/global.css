@@ -72,7 +72,7 @@
      Vertical rhythm, clamped like the type: 1440 value, growing to x1.25 at 1800, flat beyond.
      Horizontal (columns, margin, gutter) stays fluid in rem. */
   --spacing-micro: clamp(4px, calc(4px + (100vw - 1440px) * 0.002778), 5px); /* logo ↔ author name */
-  --spacing-paragraph: clamp(8px, calc(8px + (100vw - 1440px) * 0.005556), 10px); /* between paragraphs, CTA wrapper */
+  --spacing-paragraph: clamp(12px, calc(12px + (100vw - 1440px) * 0.008333), 15px); /* between paragraphs, CTA wrapper */
   --spacing-content: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px); /* between content blocks: title → body, body → button / author */
   --spacing-compact: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px); /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
   --spacing-item: clamp(64px, calc(64px + (100vw - 1440px) * 0.044444), 80px); /* between items (Programme) */
@@ -95,7 +95,7 @@
     --body-xsmall-leading: round(nearest, clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px), 4px);
     --cta-leading: round(nearest, clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px), 4px);
     --spacing-micro: round(nearest, clamp(4px, calc(4px + (100vw - 1440px) * 0.002778), 5px), 4px);
-    --spacing-paragraph: round(nearest, clamp(8px, calc(8px + (100vw - 1440px) * 0.005556), 10px), 4px);
+    --spacing-paragraph: round(nearest, clamp(12px, calc(12px + (100vw - 1440px) * 0.008333), 15px), 4px);
     --spacing-content: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
     --spacing-compact: round(nearest, clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px), 4px);
     --spacing-item: round(nearest, clamp(64px, calc(64px + (100vw - 1440px) * 0.044444), 80px), 4px);
