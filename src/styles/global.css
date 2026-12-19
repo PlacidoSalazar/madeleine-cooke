@@ -56,8 +56,6 @@
   --body-weight: 350;
   --body-size: clamp(17px, calc(17px + (100vw - 1440px) * 0.011806), 21.25px);
   --body-leading: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
-  --body-xsmall-size: clamp(14px, calc(14px + (100vw - 1440px) * 0.009722), 17.5px);
-  --body-xsmall-leading: clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px);
   --cta-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px);
   --cta-leading: clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px);
 
@@ -92,7 +90,6 @@
     --h2-leading: round(nearest, clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px), 4px);
     --h3-leading: round(nearest, clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px), 4px);
     --body-leading: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
-    --body-xsmall-leading: round(nearest, clamp(20px, calc(20px + (100vw - 1440px) * 0.013889), 25px), 4px);
     --cta-leading: round(nearest, clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px), 4px);
     --spacing-micro: round(nearest, clamp(4px, calc(4px + (100vw - 1440px) * 0.002778), 5px), 4px);
     --spacing-paragraph: round(nearest, clamp(12px, calc(12px + (100vw - 1440px) * 0.008333), 15px), 4px);
@@ -292,7 +289,6 @@ a {
     --h3-leading: 28rem;
     --body-size: 15rem;
     --body-leading: 24rem;
-    --body-xsmall-leading: 16rem;
     --cta-size: 15rem;
   }
 }
