@@ -73,11 +73,11 @@
   --spacing-paragraph: clamp(12px, calc(12px + (100vw - 1440px) * 0.008333), 15px); /* between paragraphs, CTA wrapper */
   --spacing-content: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px); /* between content blocks: title → body, body → button / author */
   --spacing-compact: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px); /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
-  --spacing-item: clamp(64px, calc(64px + (100vw - 1440px) * 0.044444), 80px); /* between items (Programme) */
+  --spacing-item: clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px); /* between items (Programme) */
   --spacing-section-title: clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px); /* section title → content */
   --spacing-pagination: clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px); /* tallest testimonial card → pagination */
   --spacing-title-media: clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px); /* hero title ↔ photo */
-  --spacing-grid-row: clamp(104px, calc(104px + (100vw - 1440px) * 0.072222), 130px); /* text sections: label ↔ content when stacked */
+  --spacing-grid-row: clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px); /* text sections: label ↔ content when stacked */
   --spacing-footer-top: clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px); /* footer top padding */
   --spacing-section: clamp(128px, calc(128px + (100vw - 1440px) * 0.088889), 160px); /* between sections */
 }
@@ -95,11 +95,11 @@
     --spacing-paragraph: round(nearest, clamp(12px, calc(12px + (100vw - 1440px) * 0.008333), 15px), 4px);
     --spacing-content: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
     --spacing-compact: round(nearest, clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px), 4px);
-    --spacing-item: round(nearest, clamp(64px, calc(64px + (100vw - 1440px) * 0.044444), 80px), 4px);
+    --spacing-item: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
     --spacing-section-title: round(nearest, clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px), 4px);
     --spacing-pagination: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
     --spacing-title-media: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
-    --spacing-grid-row: round(nearest, clamp(104px, calc(104px + (100vw - 1440px) * 0.072222), 130px), 4px);
+    --spacing-grid-row: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
     --spacing-footer-top: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
     --spacing-section: round(nearest, clamp(128px, calc(128px + (100vw - 1440px) * 0.088889), 160px), 4px);
   }
