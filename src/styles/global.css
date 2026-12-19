@@ -276,7 +276,7 @@ a {
     display: none;
   }
   :root {
-    --canvas-margin: 28rem;
+    --canvas-margin: 32rem;
     --canvas-gutter: 16rem;
     --canvas-horizon: 160rem;
     /* Spacing: Figma "Mobile" mode of Spacing */
@@ -287,8 +287,8 @@ a {
     --spacing-title-media: 48px;
     --spacing-grid-row: 24px;
     /* Type: Figma "Mobile" mode of Typography Semantics */
-    --display-size: 29rem;
-    --display-leading: 36rem;
+    --display-size: 26rem;
+    --display-leading: 32rem;
     --h2-size: 23rem;
     --h2-leading: 28rem;
     --h3-size: 19rem;

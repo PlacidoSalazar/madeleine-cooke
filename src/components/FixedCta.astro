@@ -12,7 +12,7 @@ import { whatsappHref } from '../data/contact';
     // Flip when the footer reaches the bottom edge, where the bar sits
     new IntersectionObserver(
       ([entry]) => cta.classList.toggle('on-footer', entry.isIntersecting),
-      { rootMargin: '0px 0px -84px 0px', threshold: 0 }
+      { rootMargin: '0px 0px -76px 0px', threshold: 0 }
     ).observe(footer);
   }
 </script>
@@ -31,7 +31,7 @@ import { whatsappHref } from '../data/contact';
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 56rem;
+      height: 44rem;
       border-radius: 4rem;
       background: var(--black);
       color: #fff;

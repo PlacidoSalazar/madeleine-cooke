@@ -93,7 +93,7 @@ const logos = [
   /* Only on very narrow phones do the cells give way */
   @media (max-width: 520px) {
     .logos {
-      --cell-w: calc((100vw - 2 * var(--canvas-margin)) / 2);
+      --cell-w: calc((100vw - 2 * var(--canvas-margin) - var(--canvas-gutter)) / 2);
     }
   }
 </style>
