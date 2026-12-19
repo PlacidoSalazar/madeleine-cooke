@@ -70,10 +70,17 @@ import { whatsappHref } from '../data/contact';
       row-gap: var(--spacing-content);
     }
     .name,
-    .contact,
-    .cta {
+    .contact {
       grid-column: 1 / -1;
       justify-self: start;
+    }
+    /* Room for the fixed bottom CTA (56rem bar + margins) */
+    .footer {
+      padding-bottom: calc(var(--canvas-margin) * 2 + 56rem);
+    }
+    /* The fixed bottom CTA replaces it on mobile */
+    .cta {
+      display: none;
     }
   }
 </style>

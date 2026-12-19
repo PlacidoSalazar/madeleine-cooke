@@ -269,8 +269,14 @@ a {
 }
 
 @media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-overlay span:nth-child(n + 5) {
+    display: none;
+  }
   :root {
-    --canvas-margin: 20rem;
+    --canvas-margin: 28rem;
     --canvas-gutter: 16rem;
     --canvas-horizon: 160rem;
     /* Spacing: Figma "Mobile" mode of Spacing */
