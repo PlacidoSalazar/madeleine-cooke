@@ -49,10 +49,10 @@
   --display-size: clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px);
   --display-leading: clamp(52px, calc(52px + (100vw - 1440px) * 0.036111), 65px);
   --display-kerning: -1px;
-  --h2-size: clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px);
-  --h2-leading: clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px);
-  --h3-size: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
-  --h3-leading: clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px);
+  --h2-size: clamp(27px, calc(27px + (100vw - 1440px) * 0.01875), 33.75px);
+  --h2-leading: clamp(36px, calc(36px + (100vw - 1440px) * 0.025), 45px);
+  --h3-size: clamp(21px, calc(21px + (100vw - 1440px) * 0.014583), 26.25px);
+  --h3-leading: clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px);
   --body-weight: 350;
   --body-size: clamp(17px, calc(17px + (100vw - 1440px) * 0.011806), 21.25px);
   --body-leading: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px);
@@ -87,8 +87,8 @@
 @supports (line-height: round(nearest, 10px, 4px)) {
   :root {
     --display-leading: round(nearest, clamp(52px, calc(52px + (100vw - 1440px) * 0.036111), 65px), 4px);
-    --h2-leading: round(nearest, clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px), 4px);
-    --h3-leading: round(nearest, clamp(32px, calc(32px + (100vw - 1440px) * 0.022222), 40px), 4px);
+    --h2-leading: round(nearest, clamp(36px, calc(36px + (100vw - 1440px) * 0.025), 45px), 4px);
+    --h3-leading: round(nearest, clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px), 4px);
     --body-leading: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
     --cta-leading: round(nearest, clamp(28px, calc(28px + (100vw - 1440px) * 0.019444), 35px), 4px);
     --spacing-micro: round(nearest, clamp(4px, calc(4px + (100vw - 1440px) * 0.002778), 5px), 4px);
