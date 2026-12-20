@@ -5,6 +5,7 @@
     data-reveal-group          container: its targets are revealed together, one after another, when it enters the viewport
       data-reveal-step="90"    ms between targets (default 90)
       data-reveal-delay="0"    ms before the first target (default 0)
+      data-reveal-trigger="#id"  watch this element instead of the group
     data-reveal                the element itself is a target
     data-reveal="fade"         target that only fades (no upward drift): full-bleed photos, the header
     data-reveal="children"     every direct child is a target (paragraphs, list items, logos)
@@ -43,8 +44,11 @@ function collect(): Batch[] {
   const batches: Batch[] = [];
 
   document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
+    // data-reveal-trigger: watch another element instead of the group (the sticky footer is
+    // always "in view" behind the page, so it follows the sentinel at the end of <main>)
+    const triggerSelector = group.dataset.revealTrigger;
     batches.push({
-      trigger: group,
+      trigger: (triggerSelector && document.querySelector(triggerSelector)) || group,
       targets: targetsIn(group),
       base: Number(group.dataset.revealDelay ?? 0),
       step: Number(group.dataset.revealStep ?? DEFAULT_STEP),

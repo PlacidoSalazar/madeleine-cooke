@@ -2,18 +2,32 @@
 import { whatsappHref } from '../data/contact';
 ---
 
-<!-- Mobile only: fixed bottom CTA inside the page margins. Black on the page, flips to white once the footer is in view. -->
+<!-- Mobile only: fixed bottom CTA inside the page margins. Black on the page, flips to white once the footer is uncovered. -->
 <a class="fixed-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">Book a consultation</a>
 
 <script>
   const cta = document.querySelector<HTMLElement>('.fixed-cta');
-  const footer = document.querySelector<HTMLElement>('.footer');
-  if (cta && footer && 'IntersectionObserver' in window) {
-    // Flip when the footer reaches the bottom edge, where the bar sits
-    new IntersectionObserver(
-      ([entry]) => cta.classList.toggle('on-footer', entry.isIntersecting),
-      { rootMargin: '0px 0px -76px 0px', threshold: 0 }
-    ).observe(footer);
+  const main = document.querySelector<HTMLElement>('main');
+  if (cta && main) {
+    // The footer is sticky behind the page, so it can't tell us when it shows: flip once the
+    // page's bottom edge rises above the bar (bar sits 76px from the bottom of the viewport).
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      cta.classList.toggle('on-footer', main.getBoundingClientRect().bottom <= window.innerHeight - 76);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', update);
+    update();
   }
 </script>
 

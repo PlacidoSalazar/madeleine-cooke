@@ -40,12 +40,24 @@ import FixedCta from '../components/FixedCta.astro';
 
       <Testimonials />
     </div>
+    <!-- Marks where the page ends: the footer reveal starts when this edge enters the viewport -->
+    <div id="footer-sentinel" aria-hidden="true"></div>
   </main>
   <Footer />
   <FixedCta />
 </Layout>
 
 <style>
+  /* Garage door: the page sits above the footer and lifts away, uncovering it (see Footer.astro) */
+  main {
+    position: relative;
+    z-index: 1;
+    background: var(--surface-primary);
+  }
+  #footer-sentinel {
+    height: 1px;
+    margin-top: -1px;
+  }
   /* Figma: sections stacked with the spacing/section gap (128 desktop, 96 mobile); the hero and the footer sit flush */
   .sections {
     display: flex;

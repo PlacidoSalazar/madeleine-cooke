@@ -3,7 +3,7 @@ import Button from './Button.astro';
 import { whatsappHref } from '../data/contact';
 ---
 
-<footer class="footer" id="contact" data-reveal-group data-reveal-step="220">
+<footer class="footer" id="contact" data-reveal-group data-reveal-step="220" data-reveal-trigger="#footer-sentinel">
   <div class="canvas inner">
     <div class="grid top">
       <!-- Figma grid: name cols 1–2 · contact cols 5–7 · button cols 11–12 (right-aligned) -->
@@ -23,7 +23,12 @@ import { whatsappHref } from '../data/contact';
 </footer>
 
 <style>
+  /* Garage door: stuck to the bottom of the viewport underneath <main> (z-index 1), which lifts
+     away as you scroll. Pure CSS, no JS. */
   .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
     background: var(--black);
     color: var(--text-inverted);
     padding-block: var(--spacing-footer-top) var(--canvas-margin);
