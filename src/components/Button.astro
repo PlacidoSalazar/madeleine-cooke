@@ -50,7 +50,7 @@ const { href = '#', variant = 'outline', active = false, external = false, arrow
 
   .btn--solid {
     background: #fff;
-    border-color: #1f1f1f;
+    border: 0; /* sits on black: a dark border would eat 1px of the white area */
     color: var(--black);
   }
   .btn--solid:hover {
