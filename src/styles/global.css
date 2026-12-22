@@ -74,7 +74,7 @@
   --spacing-content: clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px); /* between content blocks: title → body, body → button / author */
   --spacing-compact: clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px); /* tighter title ↔ body / text ↔ button (Programme, Testimonials) */
   --spacing-item: clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px); /* between items (Programme) */
-  --spacing-section-title: clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px); /* section title → content */
+  --spacing-section-title: clamp(40px, calc(40px + (100vw - 1440px) * 0.027778), 50px); /* section title → content */
   --spacing-pagination: clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px); /* tallest testimonial card → pagination */
   --spacing-title-media: clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px); /* hero title ↔ photo */
   --spacing-grid-row: clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px); /* text sections: label ↔ content when stacked */
@@ -96,7 +96,7 @@
     --spacing-content: round(nearest, clamp(24px, calc(24px + (100vw - 1440px) * 0.016667), 30px), 4px);
     --spacing-compact: round(nearest, clamp(16px, calc(16px + (100vw - 1440px) * 0.011111), 20px), 4px);
     --spacing-item: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
-    --spacing-section-title: round(nearest, clamp(42px, calc(42px + (100vw - 1440px) * 0.029167), 52.5px), 4px);
+    --spacing-section-title: round(nearest, clamp(40px, calc(40px + (100vw - 1440px) * 0.027778), 50px), 4px);
     --spacing-pagination: round(nearest, clamp(56px, calc(56px + (100vw - 1440px) * 0.038889), 70px), 4px);
     --spacing-title-media: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
     --spacing-grid-row: round(nearest, clamp(80px, calc(80px + (100vw - 1440px) * 0.055556), 100px), 4px);
