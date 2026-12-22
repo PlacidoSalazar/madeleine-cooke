@@ -15,7 +15,7 @@ import profile from '../assets/profile.jpg';
   </div>
 
   <!-- Photo runs the full width of the viewport (outside the capped canvas).
-       Photo is the 1440 × 900 crop exported from Figma (aspect 1440/900) -->
+       Photo is the 1440 × 960 crop exported from Figma (3:2, desktop and mobile) -->
   <figure class="profile" data-reveal="fade">
     <Image
       src={profile}
@@ -44,7 +44,7 @@ import profile from '../assets/profile.jpg';
   .profile {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1440 / 900;
+    aspect-ratio: 3 / 2;
     width: 100%;
   }
   .profile :global(img) {
